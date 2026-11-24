@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariel Cabrito Scene</title>
+<meta name="description" content="Ariel Cabrito, video editor and motion graphics designer, presented as a film.">
+<meta name="theme-color" content="#050404">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: the site is a film — letterboxed title sequence, screenplay scenes, end credits. */
+:root{
+  --bg:#050404; --bg-2:#0d0909; --ink:#f3ede8; --ink-2:#bfb4ad; --muted:#7a6e69; --line:rgba(243,237,232,.12);
+  --red:#d70f17; --red-2:#ff3a40; --blood:#3d0508;
+  --serif:"Bodoni Moda", Didot, "Times New Roman", serif;
+  --script:"Courier Prime", "Courier New", monospace;
+  --body:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --gutter:clamp(16px,5vw,72px); --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-2);outline-offset:3px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--red);color:#fff;padding:10px 14px}.skip:focus{top:12px}
+.mono{font-family:var(--script);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;font:600 14px var(--body);letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:none}
+.btn-red{background:var(--red);color:#fff} .btn-red:hover{background:var(--red-2)}
+.btn-line{border-color:rgba(243,237,232,.35);color:var(--ink)} .btn-line:hover{border-color:var(--ink)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:100;mix-blend-mode:normal;background:linear-gradient(180deg,rgba(5,4,4,.85),rgba(5,4,4,0))}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.02em;min-height:44px;display:flex;align-items:center}
+.logo i{font-style:italic;color:var(--red-2);font-weight:400;margin-left:6px}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a:not(.btn){padding:12px 12px;color:var(--ink-2);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.nav nav a:not(.btn):hover{color:var(--ink)}
+
+/* hero: title card */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 55% 65% at 50% 58%,rgba(215,15,23,.42),rgba(61,5,8,.35) 45%,transparent 72%)}
+.grain{position:absolute;inset:-50%;z-index:3;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:12svh;background:#000;z-index:4;transition:transform 1.6s var(--ease) .3s}
+.bars::before{top:0} .bars::after{bottom:0}
+.hero-photo{position:absolute;z-index:-1;left:50%;bottom:0;transform:translateX(-50%);height:min(82svh,700px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);mask-image:linear-gradient(180deg,#000 60%,transparent 98%);opacity:.92}
+.title{position:relative;z-index:2;padding-inline:var(--gutter);margin-top:-6svh}
+.presents{color:var(--ink-2);margin-bottom:18px}
+.title h1{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(3.6rem,12vw,11.5rem);line-height:.86;letter-spacing:-.02em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.title h1 i{display:block;font-weight:400;font-style:italic;color:var(--red-2);font-size:.42em;letter-spacing:0;margin-top:.15em}
+.subtitle{position:absolute;z-index:5;left:50%;bottom:calc(12svh + 22px);transform:translateX(-50%);width:min(760px,calc(100% - 32px));text-align:center;font-size:clamp(16px,1.6vw,21px);line-height:1.45;color:#fff;text-shadow:0 2px 8px #000,0 0 2px #000}
+.subtitle b{color:var(--red-2);font-weight:600}
+.hero-cta{position:absolute;z-index:5;left:0;right:0;bottom:calc(12svh - 64px);display:flex;justify-content:center;gap:12px}
+.js .bars::before{transform:translateY(0)}
+.js.opened .bars::before{transform:translateY(-45%)} .js.opened .bars::after{transform:translateY(45%)}
+.fade{transition:opacity 1.4s var(--ease) .9s}
+.js .fade{opacity:0} .js.opened .fade{opacity:1}
+
+/* scene headings */
+.scene{padding-block:clamp(96px,14vh,150px);border-top:1px solid var(--line);position:relative}
+.slug{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 28px;margin-bottom:clamp(28px,5vh,52px)}
+.slug .num{font-family:var(--serif);font-style:italic;color:var(--red-2);font-size:clamp(40px,5vw,72px);line-height:1}
+.slug h2{margin:0;font-family:var(--script);font-weight:700;font-size:clamp(18px,1.8vw,24px);letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95;letter-spacing:-.015em;margin:0 0 28px;max-width:16ch;text-wrap:balance}
+.big i{font-weight:400;color:var(--red-2)}
+.action{font-family:var(--script);font-size:17px;color:var(--ink-2);max-width:60ch;margin:0 0 24px}
+
+/* screenplay dialogue */
+.screenplay{max-width:620px;margin:0 auto;font-family:var(--script);font-size:18px;line-height:1.55}
+.screenplay .char{text-align:center;margin:28px 0 0;letter-spacing:.06em}
+.screenplay .paren{text-align:center;color:var(--muted);margin:0}
+.screenplay .line{margin:2px auto 0;max-width:38ch}
+.screenplay .act{color:var(--ink-2);margin:28px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,8vh,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(44px,5vw,80px);line-height:1}
+.fact b sup{color:var(--red-2);font-size:.45em}
+.fact span{color:var(--ink-2);font-size:14px}
+
+/* shot list (services) */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shot{background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column}
+.shot img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(.9) contrast(1.05)}
+.shot div{padding:22px 22px 26px;display:grid;gap:10px}
+.shot .mono{color:var(--red-2);font-size:12px}
+.shot h3{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(28px,2.6vw,40px);line-height:1}
+.shot p{margin:0;color:var(--ink-2)}
+.genres{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.genre{border:1px solid var(--line);padding:10px 16px;font-family:var(--script);font-size:14px;color:var(--ink-2)}
+.genre b{color:var(--ink);font-weight:700}
+
+/* filmography (experience) */
+.film{display:grid;grid-template-columns:150px 1fr;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.film:first-of-type{border-top:1px solid var(--line)}
+.film .yr{font-family:var(--script);color:var(--red-2)}
+.film h3{margin:0;font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);font-weight:700;line-height:1.1}
+.film p{margin:6px 0 0;color:var(--ink-2);max-width:60ch}
+
+/* credits */
+.credits{text-align:center;padding-block:clamp(110px,18vh,190px);background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(215,15,23,.16),transparent 70%)}
+.credits .role{font-family:var(--script);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:34px 0 6px}
+.credits .who{font-family:var(--serif);font-size:clamp(24px,3vw,40px);font-weight:700;margin:0}
+.credits .fin{font-family:var(--serif);font-style:italic;font-size:clamp(56px,9vw,130px);color:var(--red-2);margin:0;line-height:1}
+.credits .mail{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.6vw,48px);border-bottom:2px solid var(--red);word-break:break-word}
+.credits .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){.shots{grid-template-columns:1fr;max-width:520px} .facts{grid-template-columns:repeat(2,minmax(0,1fr))} .fact:nth-child(2){border-right:0} .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:700px){
+  body{font-size:16px}
+  .nav nav a:not(.btn){display:none}
+  .hero-photo{height:62svh}
+  .title{margin-top:-22svh}
+  .subtitle{bottom:calc(12svh + 70px)}
+  .hero-cta{bottom:calc(12svh + 8px);padding-inline:16px}
+  .hero-cta .btn{flex:1}
+  .bars::before,.bars::after{height:10svh}
+  .film{grid-template-columns:1fr}
+  .screenplay{font-size:16px}
+  .credits .cta .btn{flex:1 1 100%}
+}
+
+@media (min-width:901px){
+  .hero{text-align:left;place-items:center start}
+  .hero-photo{left:auto;right:max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)));transform:none;height:min(86svh,720px)}
+  .hero::before{background:radial-gradient(ellipse 45% 70% at 72% 60%,rgba(215,15,23,.45),rgba(61,5,8,.35) 45%,transparent 72%)}
+  .title{margin-top:-4svh;max-width:1320px;width:100%;margin-inline:auto}
+  .title h1{font-size:clamp(3.6rem,9.5vw,9.4rem)}
+  .subtitle{left:var(--gutter);transform:none;text-align:left;width:min(560px,50%);left:max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)))}
+  .hero-cta{justify-content:flex-start;left:max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)));right:auto}
+}
+@media (max-width:700px){ .hero-photo{opacity:.5;height:56svh} .title h1{text-shadow:0 4px 30px #000,0 0 2px #000} }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} .js .fade{opacity:1} .js .bars::before{transform:translateY(-45%)} .js .bars::after{transform:translateY(45%)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Ariel Cabrito, back to top">Ariel<i>Cabrito</i></a>
+  <nav aria-label="Main"><a href="#reel">Work</a><a href="#craft">Craft</a><a href="#story">Story</a><a class="btn btn-red" href="#credits">Hire me</a></nav>
+</div></header>
+
+<main id="main">
+  <section class="hero bars" id="top">
+    <div class="grain" aria-hidden="true"></div>
+    <img class="hero-photo fade" src="../ariel.webp" alt="Ariel Cabrito in a red cap, looking up" width="437" height="545">
+    <div class="title">
+      <p class="presents mono fade">A film edited by</p>
+      <h1>Ariel Cabrito<i>Video Editor</i></h1>
+    </div>
+    <p class="subtitle fade">[ARIEL] <b>Ten years</b> of cutting stories for brands, couples and companies. Let me cut yours.</p>
+    <div class="hero-cta fade"><a class="btn btn-red" href="#reel">Watch my work</a><a class="btn btn-line" href="#credits">Hire me</a></div>
+  </section>
+
+  <section class="scene" id="reel">
+    <div class="wrap">
+      <div class="slug"><span class="num">Sc. 1</span><h2>Int. Screening room — Night</h2></div>
+      <p class="big">Twelve cuts, <i>lights down.</i></p>
+      <p class="action">The projector hums. Twelve reels play side by side: a folklore horror series, an animated comedy, an ad and a food promo. Tap any one to watch it with sound.</p>
+      <div class="wk-grid">
+        <button class="wk-card" type="button" data-video="../media/mythos-ep08.mp4" data-title="Filipino Mythos: Ep. 08, scene 3" aria-label="Play Filipino Mythos: Ep. 08, scene 3">
+          <video muted loop playsinline preload="none" poster="../media/mythos-ep08-poster.webp" aria-hidden="true"><source src="../media/mythos-ep08.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>Ep. 08, scene 3</span><small>AI series · edit, sound</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/pinky-cupcake.mp4" data-title="Pinky &amp; Browny: The cupcake climb" aria-label="Play Pinky &amp; Browny: The cupcake climb">
+          <video muted loop playsinline preload="none" poster="../media/pinky-cupcake-poster.webp" aria-hidden="true"><source src="../media/pinky-cupcake.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cupcake climb</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/aircon-ad.mp4" data-title="Aircon ad: Beat the heat, 30 s" aria-label="Play Aircon ad: Beat the heat, 30 s">
+          <video muted loop playsinline preload="none" poster="../media/aircon-ad-poster.webp" aria-hidden="true"><source src="../media/aircon-ad.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Aircon ad</b><span>Beat the heat, 30 s</span><small>Commercial · motion</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/mythos-tanods.mp4" data-title="Filipino Mythos: The tanods and the winged creature" aria-label="Play Filipino Mythos: The tanods and the winged creature">
+          <video muted loop playsinline preload="none" poster="../media/mythos-tanods-poster.webp" aria-hidden="true"><source src="../media/mythos-tanods.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The tanods and the winged creature</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/pinky-snack.mp4" data-title="Pinky &amp; Browny: The cookie jar" aria-label="Play Pinky &amp; Browny: The cookie jar">
+          <video muted loop playsinline preload="none" poster="../media/pinky-snack-poster.webp" aria-hidden="true"><source src="../media/pinky-snack.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cookie jar</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/food-grill.mp4" data-title="Food promo: Dito nagsisimula ang sarap" aria-label="Play Food promo: Dito nagsisimula ang sarap">
+          <video muted loop playsinline preload="none" poster="../media/food-grill-poster.webp" aria-hidden="true"><source src="../media/food-grill.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Food promo</b><span>Dito nagsisimula ang sarap</span><small>Promo · colour grade</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/mythos-alley.mp4" data-title="Filipino Mythos: The man who vanished" aria-label="Play Filipino Mythos: The man who vanished">
+          <video muted loop playsinline preload="none" poster="../media/mythos-alley-poster.webp" aria-hidden="true"><source src="../media/mythos-alley.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The man who vanished</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/browny-dance.mp4" data-title="Pinky &amp; Browny: Secret kitchen dance" aria-label="Play Pinky &amp; Browny: Secret kitchen dance">
+          <video muted loop playsinline preload="none" poster="../media/browny-dance-poster.webp" aria-hidden="true"><source src="../media/browny-dance.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Secret kitchen dance</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/mythos-tricycle.mp4" data-title="Filipino Mythos: Night ride" aria-label="Play Filipino Mythos: Night ride">
+          <video muted loop playsinline preload="none" poster="../media/mythos-tricycle-poster.webp" aria-hidden="true"><source src="../media/mythos-tricycle.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>Night ride</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/pinky-jealous.mp4" data-title="Pinky &amp; Browny: Pinky gets jealous" aria-label="Play Pinky &amp; Browny: Pinky gets jealous">
+          <video muted loop playsinline preload="none" poster="../media/pinky-jealous-poster.webp" aria-hidden="true"><source src="../media/pinky-jealous.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Pinky gets jealous</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/mythos-mirror.mp4" data-title="Filipino Mythos: The mirror vlog" aria-label="Play Filipino Mythos: The mirror vlog">
+          <video muted loop playsinline preload="none" poster="../media/mythos-mirror-poster.webp" aria-hidden="true"><source src="../media/mythos-mirror.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The mirror vlog</span><small>AI found-footage scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="../media/mice-market.mp4" data-title="Pinky &amp; Browny: The tiny market" aria-label="Play Pinky &amp; Browny: The tiny market">
+          <video muted loop playsinline preload="none" poster="../media/mice-market-poster.webp" aria-hidden="true"><source src="../media/mice-market.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The tiny market</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+      </div>
+      <div class="wk-ai">
+        <div class="wk-ai-art">
+          <img src="../media/mythos-poster.webp" alt="Filipino Mythos launch poster: the cast under a full moon, with the series logo" width="900" height="1350" loading="lazy">
+          <img src="../media/ahas-cover.webp" alt="Ang Taong Ahas, episode 1 cover" width="720" height="1280" loading="lazy">
+        </div>
+        <div>
+          <span class="mono" style="color:var(--red-2)">Now showing · my AI series</span>
+          <p class="big" style="margin-top:14px">Filipino Mythos <i>&amp;</i> Pinky and Browny</p>
+          <p class="action">Filipino Mythos retells Philippine folklore as a cinematic horror series, starting with <i>Ang Taong Ahas</i>. Pinky and Browny is an animated comedy about two mice. I produce both with AI video tools, then edit, score, title and grade every episode myself.</p>
+          <a class="btn btn-line" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">See more in my portfolio ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="craft">
+    <div class="wrap">
+      <div class="slug"><span class="num">Sc. 2</span><h2>Int. Edit suite — Continuous</h2></div>
+      <p class="big">Three crafts, <i>one pair of hands.</i></p>
+      <div class="shots">
+        <article class="shot"><img src="../media/mythos-ep08-poster.webp" alt="Frame from Filipino Mythos episode 8: a woman and an officer in a dark control room" width="540" height="960" loading="lazy"><div><span class="mono">Shot 01 · Premiere Pro</span><h3>Edit</h3><p>I find the story in your footage first, then cut for pace and clarity, with sound that carries every transition.</p></div></article>
+        <article class="shot"><img src="../media/ahas-cover.webp" alt="Ang Taong Ahas episode 1 title card" width="720" height="1280" loading="lazy"><div><span class="mono">Shot 02 · After Effects</span><h3>Motion</h3><p>Titles, captions and animated graphics matched to your brand, so every video looks like it belongs to you.</p></div></article>
+        <article class="shot"><img src="../media/food-grill-poster.webp" alt="Graded frame from a food promo: chicken on a charcoal grill" width="540" height="960" loading="lazy"><div><span class="mono">Shot 03 · Colour</span><h3>Colour</h3><p>A decade of photo retouching and colour correction, applied to video: matched shots, true skin tones, one consistent look.</p></div></article>
+      </div>
+      <div class="genres" aria-label="Kinds of projects">
+        <span class="genre"><b>Health &amp; wellness</b> · brand and social</span><span class="genre"><b>Weddings</b> · films and highlights</span><span class="genre"><b>Ads</b> · commercials</span><span class="genre"><b>Events</b> · recaps and promos</span><span class="genre"><b>Social</b> · reels and shorts</span><span class="genre"><b>AI films</b> · series and animation</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="story">
+    <div class="wrap">
+      <div class="slug"><span class="num">Sc. 3</span><h2>Ext. Alaminos City, Pangasinan — Day</h2></div>
+      <div class="screenplay">
+        <p class="act">A laptop opens on a quiet street. Timelines fill the screen. The editor leans in.</p>
+        <p class="char">ARIEL</p>
+        <p class="paren">(to camera)</p>
+        <p class="line">I'm passionate about storytelling, creativity and continuous learning.</p>
+        <p class="line">I work remotely with teams and clients around the world, and I deliver on time, to a high standard.</p>
+        <p class="act">He hits render. The progress bar runs red.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>10<sup>+</sup></b><span>years in video and post-production</span></div>
+        <div class="fact"><b>18</b><span>years at Virtual Wonders</span></div>
+        <div class="fact"><b>6</b><span>years leading designers and editors</span></div>
+        <div class="fact"><b>2</b><span>languages: Filipino, English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="filmography">
+    <div class="wrap">
+      <div class="slug"><span class="num">Sc. 4</span><h2>Montage — 2008 to 2026</h2></div>
+      <p class="big">Filmography</p>
+      <div class="film"><span class="yr">2020 – 2026</span><div><h3>Team Leader, Virtual Wonders</h3><p>Led and supervised a team of designers and editors, keeping the workflow efficient and the output high quality.</p></div></div>
+      <div class="film"><span class="yr">2015 – 2020</span><div><h3>Sr. Graphic Designer, Virtual Wonders</h3><p>Led the design and execution of creative assets for branding, marketing campaigns and digital content.</p></div></div>
+      <div class="film"><span class="yr">2008 – 2015</span><div><h3>Jr. Graphic Designer, Virtual Wonders</h3><p>Created social media graphics, layouts and marketing materials.</p></div></div>
+      <div class="film"><span class="yr">Training</span><div><h3>Multimedia Design, ITOP Vocational (2008–2010)</h3><p>Seminar, Graphika Manila (2014). Advanced Photoshop and Figma full course (2020).</p></div></div>
+    </div>
+  </section>
+
+  <section class="credits" id="credits">
+    <div class="wrap">
+      <p class="fin">Fin.</p>
+      <p class="role">Edited, animated &amp; graded by</p>
+      <p class="who">Ariel Cabrito</p>
+      <p class="role">Tools</p>
+      <p class="who" style="font-size:clamp(18px,2vw,26px);font-weight:400">Premiere Pro · After Effects · Photoshop · Canva · Figma</p>
+      <p class="role">Filmed on location in</p>
+      <p class="who" style="font-size:clamp(18px,2vw,26px);font-weight:400">Alaminos City, Pangasinan, Philippines · remote, worldwide</p>
+      <p class="role">For bookings</p>
+      <a class="mail" id="mail" href="mailto:arielcabrito2k7@gmail.com">arielcabrito2k7@gmail.com</a>
+      <div class="cta"><button class="btn btn-red" id="copyMail" type="button">Copy email</button><a class="btn btn-line" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">Open my portfolio ↗</a></div>
+    </div>
+  </section>
+</main>
+<div class="wk-box" id="wkBox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="wk-box-in">
+    <video id="wkVideo" controls playsinline></video>
+    <p class="wk-box-t" id="wkTitle"></p>
+    <button class="wk-close" id="wkClose" type="button">Close</button>
+  </div>
+</div>
+<footer><div class="wrap"><span>© 2026 Ariel Cabrito</span><span><a href="../" style="text-decoration:underline">Main version</a> · <a href="../timeline/" style="text-decoration:underline">Timeline version</a></span><span class="mono" style="font-size:11px">No mice were harmed in the making of Pinky and Browny</span></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('opened'), 120));
+
+/* ---- selected work: preview in view, play with sound in a lightbox ---- */
+(function(){
+  const reduceWk = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cardsWk = [...document.querySelectorAll('[data-video]')];
+  if (!reduceWk && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target.querySelector('video'); if (!v) return;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.35 });
+    cardsWk.forEach((c) => io.observe(c));
+  }
+  const box = document.getElementById('wkBox'), vid = document.getElementById('wkVideo'), ttl = document.getElementById('wkTitle'), cls = document.getElementById('wkClose');
+  let last = null;
+  const close = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; if (window.__lenis) window.__lenis.start(); if (last) last.focus(); };
+  cardsWk.forEach((c) => c.addEventListener('click', () => {
+    last = c; vid.src = c.dataset.video; ttl.innerHTML = c.dataset.title; box.hidden = false;
+    if (window.__lenis) window.__lenis.stop();
+    vid.muted = false; vid.play().catch(() => {}); cls.focus();
+  }));
+  cls.addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+})();
+
+const copyBtn = document.getElementById('copyMail');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('arielcabrito2k7@gmail.com'); copyBtn.textContent = 'Email copied'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Email selected'; }
+  setTimeout(() => copyBtn.textContent = 'Copy email', 2200);
+});
+</script>
+<style>
+
+/* ---- selected work (shared) ---- */
+.wk-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wk-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);background:#000;aspect-ratio:9/16;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;border-radius:2px;transition:transform .35s cubic-bezier(.2,.7,.1,1),border-color .3s}
+.wk-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.wk-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.wk-card:hover video{transform:scale(1.03)}
+.wk-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 26%,transparent 55%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.wk-meta{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:grid;gap:3px}
+.wk-meta b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.wk-meta span:not(.wk-n){font-size:13px;line-height:1.3;color:rgba(255,255,255,.82)}
+.wk-meta small{font-family:var(--script);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.wk-n{position:absolute;bottom:calc(100% + 0px);font-family:var(--script);font-size:11px;color:rgba(255,255,255,.7);transform:translateY(-200%)}
+.wk-play{position:absolute;z-index:2;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;transition:transform .3s}
+.wk-card:hover .wk-play{transform:scale(1.1)}
+.wk-play svg{width:16px;height:16px;margin-left:2px}
+.wk-card .wk-n{top:12px;bottom:auto;left:0;transform:none;position:absolute;left:12px;top:22px}
+.wk-box{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px}
+.wk-box[hidden]{display:none}
+.wk-box-in{position:relative;display:grid;gap:12px;justify-items:center;max-width:min(92vw,560px)}
+.wk-box video{max-height:80vh;max-width:100%;width:auto;border-radius:10px;background:#000}
+.wk-box-t{margin:0;color:#ddd;font-size:15px;text-align:center}
+.wk-close{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px/1 sans-serif;cursor:pointer}
+.wk-close:hover{border-color:#fff}
+.wk-ai{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,8vh,88px)}
+.wk-ai-art{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:end}
+.wk-ai-art img{width:100%;height:auto;border-radius:2px;border:1px solid var(--line)}
+@media (max-width:1100px){.wk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wk-ai{grid-template-columns:1fr}.wk-meta span:not(.wk-n){display:none}}
+
+.wk-meta b{font-family:var(--serif);font-size:19px}
+</style>
+</body>
+</html>
