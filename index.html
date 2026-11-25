@@ -182,6 +182,17 @@ footer a{text-decoration:underline}
 @media (max-width:1180px){.sfs{grid-template-columns:1fr;max-width:640px}.sf{grid-template-columns:minmax(0,200px) minmax(0,1fr)}}
 @media (max-width:700px){.sf{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px}.skills{grid-template-columns:1fr 1fr;row-gap:18px}}
 
+
+.sub-h{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 18px}
+.sfs{margin-top:0}
+.ads4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:clamp(48px,8vh,80px)}
+.ad4 .sf-phone{margin-bottom:14px}
+.ad4 h3{font-size:19px;font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;line-height:1.05}
+.ad4 .mono{color:var(--accent-2);margin:6px 0 6px}
+.ad4-d{margin:0;color:var(--ink-2);font-size:14.5px}
+@media (max-width:1080px){.ads4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.ads4{gap:14px}.ad4-d{display:none}}
+
 /* phone CTA bar */
 .mbar{display:none}
 
@@ -274,7 +285,39 @@ footer a{text-decoration:underline}
   <section class="sec" id="shortform">
     <div class="wrap">
       <div class="head"><div><span class="kicker mono">Short-form samples</span><h2>Edits that <em>hold attention</em></h2></div>
-        <p class="lead" style="margin:0">Three vertical edits cut from my own footage to show hooks, pacing, captions and sound. Each one is built for Reels, TikTok and Shorts.</p></div>
+        <p class="lead" style="margin:0">Real short-form ads I edited for clients, plus three samples cut from my own footage. Hooks, pacing, captions and sound, built for Reels, TikTok and Shorts.</p></div>
+      <h3 class="sub-h">Client ads</h3>
+      <div class="ads4">
+        <article class="ad4">
+          <button class="sf-phone" type="button" data-video="media/ad-chase-edited.mp4" data-title="Highly edited ad: Talking-head ad · 1:41" aria-label="Play Highly edited ad with sound">
+            <video muted loop playsinline preload="none" poster="media/ad-chase-edited-poster.webp" aria-hidden="true"><source src="media/ad-chase-edited.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <h3>Highly edited ad</h3><p class="mono">Talking-head ad · 1:41</p><p class="ad4-d">B-roll, icons, kinetic captions, sound design</p>
+        </article>
+        <article class="ad4">
+          <button class="sf-phone" type="button" data-video="media/ad-chase-simple.mp4" data-title="Simpler cut, same campaign: Talking-head ad · 2:18" aria-label="Play Simpler cut, same campaign with sound">
+            <video muted loop playsinline preload="none" poster="media/ad-chase-simple-poster.webp" aria-hidden="true"><source src="media/ad-chase-simple.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <h3>Simpler cut, same campaign</h3><p class="mono">Talking-head ad · 2:18</p><p class="ad4-d">Clean captions and pacing for a direct-response feel</p>
+        </article>
+        <article class="ad4">
+          <button class="sf-phone" type="button" data-video="media/ad-social-hotspot.mp4" data-title="Social Hotspot: Promo ad · 1:12" aria-label="Play Social Hotspot with sound">
+            <video muted loop playsinline preload="none" poster="media/ad-social-hotspot-poster.webp" aria-hidden="true"><source src="media/ad-social-hotspot.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <h3>Social Hotspot</h3><p class="mono">Promo ad · 1:12</p><p class="ad4-d">Word-by-word captions, animated icons, CTA</p>
+        </article>
+        <article class="ad4">
+          <button class="sf-phone" type="button" data-video="media/ad-homecraft.mp4" data-title="HomeCraft Furniture: Product ad · 0:23" aria-label="Play HomeCraft Furniture with sound">
+            <video muted loop playsinline preload="none" poster="media/ad-homecraft-poster.webp" aria-hidden="true"><source src="media/ad-homecraft.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <h3>HomeCraft Furniture</h3><p class="mono">Product ad · 0:23</p><p class="ad4-d">Calm pacing, lifestyle shots, offer end card</p>
+        </article>
+      </div>
+      <h3 class="sub-h">Samples built from my own footage</h3>
       <div class="sfs">
         <article class="sf">
           <button class="sf-phone" type="button" data-video="media/short-comedy.mp4" data-title="Comedy reel: Pinky and Browny · 15 s" aria-label="Play Comedy reel with sound">
@@ -326,7 +369,7 @@ footer a{text-decoration:underline}
         <p class="lead" style="margin:0">Pick one, or combine them. Not sure what you need? Tell me your goal and I'll suggest the right format.</p></div>
       <div class="services">
         <article class="svc"><div class="svc-media"><img src="media/aircon-ad-poster.webp" alt="Frame from an aircon ad: a woman cooling off in front of a fan" width="540" height="675" loading="lazy"></div><div class="svc-body"><h3>Ads &amp; promos</h3><p>Product ads, promos and launch videos built to make people stop, understand and buy.</p><p class="for"><b>Good for:</b> product launches, paid social, promos</p><button class="ask" type="button" data-service="Ads &amp; promos">Ask about ads →</button></div></article>
-        <article class="svc"><div class="svc-media"><img src="media/thumb-coffee.webp" alt="A short-form video thumbnail with bold captions" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>Reels, TikTok &amp; Shorts</h3><p>Vertical videos with strong hooks, captions and pacing made for the feed.</p><p class="for"><b>Good for:</b> creators, coaches, wellness brands</p><button class="ask" type="button" data-service="Reels, TikTok &amp; Shorts">Ask about short-form →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/ad-social-hotspot-poster.webp" alt="Frame from the Social Hotspot short-form ad with animated captions" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>Reels, TikTok &amp; Shorts</h3><p>Vertical videos with strong hooks, captions and pacing made for the feed.</p><p class="for"><b>Good for:</b> creators, coaches, wellness brands</p><button class="ask" type="button" data-service="Reels, TikTok &amp; Shorts">Ask about short-form →</button></div></article>
         <article class="svc"><div class="svc-media"><img src="media/mythos-ep08-poster.webp" alt="Frame from a long-form drama episode" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>YouTube &amp; long-form</h3><p>Episodes, interviews and talks cut for story and retention, with sound design and a clean finish.</p><p class="for"><b>Good for:</b> YouTube channels, webinars, series</p><button class="ask" type="button" data-service="YouTube &amp; long-form">Ask about long-form →</button></div></article>
         <article class="svc"><div class="svc-media"><img src="media/ahas-cover.webp" alt="Title design for the series Ang Taong Ahas" width="720" height="1280" loading="lazy"></div><div class="svc-body"><h3>Motion graphics</h3><p>Titles, lower thirds, logo animations and animated captions in After Effects, matched to your brand.</p><p class="for"><b>Good for:</b> intros, branding, explainer graphics</p><button class="ask" type="button" data-service="Motion graphics">Ask about motion →</button></div></article>
         <article class="svc"><div class="svc-media"><img src="media/pinky-cupcake-poster.webp" alt="Two animated mice on a giant cupcake from the AI series Pinky and Browny" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>AI video production</h3><p>AI-generated scenes, characters and series, edited, scored and graded so they feel like real productions.</p><p class="for"><b>Good for:</b> storytelling channels, concept ads, animation</p><button class="ask" type="button" data-service="AI video production">Ask about AI video →</button></div></article>
@@ -338,10 +381,10 @@ footer a{text-decoration:underline}
   <section class="sec" id="work">
     <div class="wrap">
       <div class="head"><div><span class="kicker mono">Proof</span><h2>See the <em>work</em></h2></div>
-        <p class="lead" style="margin:0">Start with the 46-second showreel, then filter by the kind of video you need. Tap any clip to watch it with sound.</p></div>
+        <p class="lead" style="margin:0">Start with the 53-second showreel, then filter by the kind of video you need. Tap any clip to watch it with sound.</p></div>
       <button class="reel-frame" type="button" data-video="media/showreel.mp4" data-title="Ariel Cabrito, Showreel 2026" aria-label="Play the 2026 showreel">
         <video muted loop playsinline autoplay preload="metadata" poster="media/showreel-poster.webp" aria-hidden="true"><source src="media/showreel.mp4" type="video/mp4"></video>
-        <span class="badge mono">Showreel 2026 · 46 s</span><span class="bigplay" aria-hidden="true">▶ Watch with sound</span>
+        <span class="badge mono">Showreel 2026 · 53 s</span><span class="bigplay" aria-hidden="true">▶ Watch with sound</span>
       </button>
       <div class="filters" role="group" aria-label="Filter work">
         <button class="chip" type="button" aria-pressed="true" data-f="all">All</button>
@@ -350,6 +393,26 @@ footer a{text-decoration:underline}
         <button class="chip" type="button" aria-pressed="false" data-f="animation">Animation</button>
       </div>
       <div class="wk-grid">
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/ad-chase-edited.mp4" data-title="Client ad: Highly edited talking-head ad" aria-label="Play Client ad: Highly edited talking-head ad">
+          <video muted loop playsinline preload="none" poster="media/ad-chase-edited-poster.webp" aria-hidden="true"><source src="media/ad-chase-edited.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Client ad</b><span>Highly edited talking-head ad</span><small>Ad · captions · B-roll</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/ad-social-hotspot.mp4" data-title="Social Hotspot: Promo ad" aria-label="Play Social Hotspot: Promo ad">
+          <video muted loop playsinline preload="none" poster="media/ad-social-hotspot-poster.webp" aria-hidden="true"><source src="media/ad-social-hotspot.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Social Hotspot</b><span>Promo ad</span><small>Ad · captions · motion</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/ad-homecraft.mp4" data-title="HomeCraft Furniture: Cozy Minimalist Collection" aria-label="Play HomeCraft Furniture: Cozy Minimalist Collection">
+          <video muted loop playsinline preload="none" poster="media/ad-homecraft-poster.webp" aria-hidden="true"><source src="media/ad-homecraft.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>HomeCraft Furniture</b><span>Cozy Minimalist Collection</span><small>Product ad</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/ad-chase-simple.mp4" data-title="Client ad: Simpler cut, same campaign" aria-label="Play Client ad: Simpler cut, same campaign">
+          <video muted loop playsinline preload="none" poster="media/ad-chase-simple-poster.webp" aria-hidden="true"><source src="media/ad-chase-simple.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Client ad</b><span>Simpler cut, same campaign</span><small>Ad · captions</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
         <button class="wk-card" type="button" data-cat="ads" data-video="media/aircon-ad.mp4" data-title="Aircon ad: Beat the heat, 30 s" aria-label="Play Aircon ad: Beat the heat, 30 s">
           <video muted loop playsinline preload="none" poster="media/aircon-ad-poster.webp" aria-hidden="true"><source src="media/aircon-ad.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Aircon ad</b><span>Beat the heat, 30 s</span><small>Commercial · motion</small></span>
