@@ -58,17 +58,23 @@ h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-tran
 .hero-art{position:absolute;inset:0;z-index:-2;opacity:.85}
 .hero-art canvas{width:100%!important;height:100%!important}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,9,9,.92) 0,rgba(11,9,9,.55) 48%,rgba(11,9,9,.15) 100%),linear-gradient(0deg,rgba(11,9,9,.95) 0,transparent 30%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:end;width:100%;padding-block:48px 56px}
-.hero h1{font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:clamp(2.9rem,7vw,7rem);line-height:.88}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end;width:100%;padding-block:48px 56px}
+.hero .wrap > div:first-child{max-width:580px;align-self:center}
+.hero .wrap{max-width:1560px}
+.hero h1{font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:clamp(2.9rem,6.2vw,6.4rem);line-height:.88}
 .hero h1 em{font-size:1.06em}
 .hero .lead strong{color:var(--ink);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--ink-2);font-size:14px}
 .proof span{display:inline-flex;align-items:center;gap:8px}
 .proof span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.5 2.4L12 5.3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.hero-figure{position:relative;justify-self:end;align-self:end;width:min(100%,600px);margin-bottom:-56px;isolation:isolate}
-.hero-glow{position:absolute;z-index:-1;inset:6% 4% 10% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(225,19,27,.55),rgba(225,19,27,.18) 55%,transparent 75%);filter:blur(30px)}
-.hero-figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 8%,rgba(255,107,107,.10),transparent 70%)}
+.hero-figure{position:absolute;right:max(var(--gutter),calc((100vw - 1560px)/2 + var(--gutter)));bottom:0;width:min(52vw,760px);isolation:isolate;z-index:0}
+.hero .wrap > div:first-child{position:relative;z-index:1}
+.hero-glow{position:absolute;z-index:-1;inset:2% -6% 8% 10%;border-radius:50%;background:radial-gradient(ellipse 60% 55% at 70% 45%,rgba(225,19,27,.6),rgba(225,19,27,.2) 55%,transparent 78%);filter:blur(34px)}
+.hero-rim{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(270deg,rgba(225,19,27,.95) 0%,rgba(225,19,27,.45) 10%,rgba(225,19,27,.12) 22%,transparent 34%),linear-gradient(0deg,transparent 30%,rgba(255,80,80,.08) 100%);
+  -webkit-mask-image:url(ariel-headshot.webp),linear-gradient(180deg,#000 68%,transparent 98%);-webkit-mask-size:100% 100%;-webkit-mask-composite:source-in;
+  mask-image:url(ariel-headshot.webp),linear-gradient(180deg,#000 68%,transparent 98%);mask-size:100% 100%;mask-composite:intersect}
 .hero-photo{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 98%);mask-image:linear-gradient(180deg,#000 68%,transparent 98%)}
 
 /* pains */
@@ -278,7 +284,7 @@ footer a{text-decoration:underline}
         </div>
         <div class="proof"><span>Ads, reels, YouTube &amp; AI video</span><span>Delivered on time</span><span>English &amp; Filipino</span></div>
       </div>
-      <div class="hero-figure"><span class="hero-glow" aria-hidden="true"></span><img class="hero-photo" src="ariel-headshot.webp" alt="Ariel Cabrito, video editor, smiling in a navy blazer" width="1000" height="976"></div>
+      <div class="hero-figure"><span class="hero-glow" aria-hidden="true"></span><img class="hero-photo" src="ariel-headshot.webp" alt="Ariel Cabrito, video editor, smiling in a navy blazer" width="1000" height="976"><span class="hero-rim" aria-hidden="true"></span></div>
     </div>
   </section>
 
@@ -579,6 +585,20 @@ footer a{text-decoration:underline}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (window.ProjectorDrift) ProjectorDrift.mount(document.getElementById('heroArt'), Object.assign({ seed: 2408, lines: 150, amplitude: 0.16, speed: 0.11, focus: 1.7, core: '#e1131b', warm: '#ffb4ae', spill: '#5c0a10' }, reduce ? { animate: false, interactive: false } : {}));
+
+/* hero photo: top level with the kicker above the headline, filling to the hero bottom */
+const heroSec = document.querySelector('.hero'), heroFig = document.querySelector('.hero-figure'), heroKick = document.querySelector('.hero .kicker'), heroText = document.querySelector('.hero .wrap > div:first-child');
+function sizeHero() {
+  if (innerWidth <= 1080) { heroFig.style.width = ''; return; }
+  const hr = heroSec.getBoundingClientRect(), top = heroKick.getBoundingClientRect().top;
+  const h = hr.bottom - top;                            // figure sits on the hero bottom
+  const wrap = heroSec.querySelector('.wrap').getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(heroSec.querySelector('.wrap')).paddingRight);
+  const textRight = Math.max(...[...heroText.querySelectorAll('.kicker,h1,.lead,.cta-row,.proof')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.min(e.getBoundingClientRect().right, r.getBoundingClientRect().right); }));
+  const room = (wrap.right - pad) - textRight + 40;      // the photo's transparent edge may tuck 40px under the text column
+  heroFig.style.width = Math.max(360, Math.min(h * 1000 / 976, room)) + 'px';
+}
+sizeHero(); addEventListener('resize', sizeHero); document.fonts && document.fonts.ready.then(sizeHero);
 
 /* work filters */
 const chips = [...document.querySelectorAll('.chip')], cardsEl = [...document.querySelectorAll('.wk-card')];
