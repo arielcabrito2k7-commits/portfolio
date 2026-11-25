@@ -66,7 +66,10 @@ h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-tran
 .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--ink-2);font-size:14px}
 .proof span{display:inline-flex;align-items:center;gap:8px}
 .proof span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.5 2.4L12 5.3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.hero-photo{justify-self:end;align-self:end;width:auto;height:min(76svh,620px);margin-bottom:-56px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.hero-figure{position:relative;justify-self:end;align-self:end;width:min(100%,600px);margin-bottom:-56px;isolation:isolate}
+.hero-glow{position:absolute;z-index:-1;inset:6% 4% 10% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(225,19,27,.55),rgba(225,19,27,.18) 55%,transparent 75%);filter:blur(30px)}
+.hero-figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 8%,rgba(255,107,107,.10),transparent 70%)}
+.hero-photo{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 98%);mask-image:linear-gradient(180deg,#000 68%,transparent 98%)}
 
 /* pains */
 .pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -124,7 +127,7 @@ h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-tran
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
 .about-photo{background:radial-gradient(ellipse at 50% 70%,rgba(225,19,27,.35),transparent 65%);border-radius:var(--r);display:flex;justify-content:center;padding-top:20px;border:1px solid var(--line)}
-.about-photo img{width:min(100%,380px);height:auto}
+.about-photo img{width:min(100%,460px);height:auto;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
 .stat{padding:18px 12px 18px 0;border-bottom:1px solid var(--line)}
 .stat b{display:block;font-weight:800;font-variation-settings:"wdth" 64;font-size:clamp(40px,4.2vw,64px);line-height:.95}
@@ -184,7 +187,7 @@ footer a{text-decoration:underline}
 
 @media (max-width:1080px){
   .hero .wrap{grid-template-columns:1fr}
-  .hero-photo{position:absolute;right:-6%;bottom:0;height:52svh;opacity:.4;z-index:-1;margin:0}
+  .hero-figure{position:absolute;right:-8%;bottom:0;width:min(92vw,520px);z-index:-1;margin:0;opacity:.45}
   .pains{grid-template-columns:repeat(2,minmax(0,1fr))}
   .services,.packs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -201,6 +204,8 @@ footer a{text-decoration:underline}
   .form{grid-template-columns:1fr}
   .form .btn{justify-self:stretch}
   .about-photo img{width:min(80%,300px)}
+  .hero-figure{position:relative;right:auto;bottom:auto;order:-1;justify-self:center;width:min(78vw,340px);opacity:1;z-index:0;margin:0 0 -8px}
+  .hero .wrap{padding-block:16px 48px}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(11,9,9,.95);border-top:1px solid var(--line-2)}
   .mbar .btn{flex:1;min-height:48px}
 }
@@ -262,7 +267,7 @@ footer a{text-decoration:underline}
         </div>
         <div class="proof"><span>Ads, reels, YouTube &amp; AI video</span><span>Delivered on time</span><span>English &amp; Filipino</span></div>
       </div>
-      <img class="hero-photo" src="ariel.webp" alt="Ariel Cabrito, video editor, in a red cap" width="437" height="545">
+      <div class="hero-figure"><span class="hero-glow" aria-hidden="true"></span><img class="hero-photo" src="ariel-headshot.webp" alt="Ariel Cabrito, video editor, smiling in a navy blazer" width="1000" height="976"></div>
     </div>
   </section>
 
@@ -436,7 +441,7 @@ footer a{text-decoration:underline}
 
   <section class="sec" id="about">
     <div class="wrap about">
-      <div class="about-photo"><img src="ariel.webp" alt="Ariel Cabrito" width="437" height="545" loading="lazy"></div>
+      <div class="about-photo"><img src="ariel-headshot.webp" alt="Ariel Cabrito" width="1000" height="976" loading="lazy"></div>
       <div>
         <span class="kicker mono">Who you'll work with</span>
         <h2>Hi, I'm <em>Ariel.</em></h2>
