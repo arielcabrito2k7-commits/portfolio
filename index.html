@@ -1,245 +1,210 @@
 <!doctype html>
-<html lang="en" data-type="service">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ============================================================
-  ARIEL CABRITO — Video editor & motion graphics designer
-  Content from the resume. Photo: ariel.webp (graphic design resume).
-  Art: Projector Drift, seed 2408 (tune it in art-lab.html).
-============================================================ -->
-<title>Ariel Cabrito Portfolio</title>
-<meta name="description" content="Ariel Cabrito, video editor and motion graphics designer with 10 years in post-production, for health & wellness, weddings and corporate brands.">
-<meta name="theme-color" content="#0b0907">
-<meta property="og:title" content="Ariel Cabrito, Video Editor">
-<meta property="og:description" content="Video editing and motion graphics, delivered remotely for clients worldwide.">
+<title>Ariel Cabrito Video Editing</title>
+<meta name="description" content="Video editing, ads, short-form and AI video for brands, creators and small businesses. 10+ years in post-production. Remote, worldwide. Get a free quote.">
+<meta name="theme-color" content="#0b0909">
+<meta property="og:title" content="Ariel Cabrito, Video Editor for Hire">
+<meta property="og:description" content="Ads, reels, YouTube and AI video edited to keep people watching. Get a free quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Layout concept: a hiring page. Every section answers one buyer question, and every screen offers "Get a quote". */
 :root{
-  --bg:#0b0907; --bg-2:#120f0b; --bg-3:#1a1611;
-  --ink:#efe8dc; --ink-2:#c9c0b2; --muted:#8f8679;
-  --line:rgba(239,232,220,.12); --line-2:rgba(239,232,220,.22);
-  --accent:#e1131b; --accent-2:#ff6b6b; --red:#e1131b; --cool:#ff9a9a; --on-accent:#ffffff;
-  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
-  --serif:"Instrument Serif", Georgia, serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-  --gutter:clamp(16px, 4vw, 56px);
-  --maxw:1440px;
-  --r:14px;
-  --ease:cubic-bezier(.2,.7,.1,1);
+  --bg:#0b0909; --bg-2:#130f0f; --bg-3:#1b1515; --ink:#f2ece8; --ink-2:#c6bcb7; --muted:#8a807b;
+  --line:rgba(242,236,232,.12); --line-2:rgba(242,236,232,.22);
+  --accent:#e1131b; --accent-2:#ff6b6b; --on-accent:#ffffff; --ok:#3ccf7a;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,4vw,56px); --maxw:1320px; --r:14px; --ease:cubic-bezier(.2,.7,.1,1);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.55;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video,canvas{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:var(--on-accent)}
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px;font-weight:600}
-.skip:focus{top:12px}
+::selection{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-weight:800;font-variation-settings:"wdth" 66;text-transform:uppercase;font-size:clamp(2.3rem,5.6vw,5.2rem);line-height:.92}
+h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--accent-2);font-variation-settings:normal}
+.kicker{display:block;color:var(--accent-2);margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:clamp(17px,1.4vw,20px);max-width:52ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15px var(--display);border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+.btn-red{background:var(--accent);color:#fff} .btn-red:hover{background:#ff2a31}
+.btn-line{border-color:var(--line-2);color:var(--ink);background:transparent} .btn-line:hover{border-color:var(--ink)}
+.sec{padding-block:clamp(84px,12vh,132px);border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vh,52px)}
 
-/* ---------- buttons & links ---------- */
-.btn{--h:48px;display:inline-flex;align-items:center;gap:.6em;height:var(--h);padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;border:1px solid transparent;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;cursor:pointer;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn-solid{background:var(--accent);color:var(--on-accent)}
-.btn-solid:hover{background:var(--accent-2)}
-.btn-ghost{border-color:var(--line-2);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);background:rgba(239,232,220,.06)}
-.btn .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
-.ulink{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
-.ulink:hover{background-size:100% 1px}
+/* nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,9,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.mark{font-weight:800;font-variation-settings:"wdth" 70;font-size:20px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px;min-height:44px}
+.mark b{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a:not(.btn){padding:12px 12px;color:var(--ink-2);font-size:15px}.menu a:not(.btn):hover{color:var(--ink)}
+.avail{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:13px;margin-right:8px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(11,9,7,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.mark{font-weight:800;font-variation-settings:"wdth" 70;font-size:20px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
-.mark i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);display:inline-block}
-.nav-links{display:flex;gap:30px;align-items:center;font-size:15px;color:var(--ink-2)}
-.nav-links a:not(.btn){padding:12px 0}
-.nav-links a:not(.btn):hover{color:var(--ink)}
-.menu-btn{display:none;background:none;border:1px solid var(--line-2);color:var(--ink);height:44px;padding:0 16px;border-radius:999px;font:500 14px var(--display);cursor:pointer}
-.sheet{position:fixed;inset:0;z-index:49;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:96px var(--gutter) 40px;gap:8px}
-.sheet a{font-size:44px;font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;line-height:1.15;padding:6px 0}
-.sheet.open{display:flex}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:var(--bg)}
-.hero-art{position:absolute;inset:0;z-index:-2}
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 68px);display:flex;align-items:center}
+.hero-art{position:absolute;inset:0;z-index:-2;opacity:.85}
 .hero-art canvas{width:100%!important;height:100%!important}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,9,7,.55) 0%,rgba(11,9,7,0) 22%,rgba(11,9,7,0) 50%,rgba(11,9,7,.88) 100%)}
-.hero > .wrap{padding-bottom:clamp(88px,12vh,128px);padding-top:120px}
-.eyebrow{display:flex;align-items:center;gap:12px;color:var(--ink-2);margin-bottom:22px}
-.rec{display:inline-flex;align-items:center;gap:8px;color:var(--accent)}
-.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:rec 1.6s steps(2,jump-none) infinite}
-@keyframes rec{50%{opacity:.15}}
-h1{margin:0;font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:clamp(3.1rem,min(8.6vw,11.5vh),8.8rem);line-height:.86;letter-spacing:-.01em;max-width:13ch}
-h1 em, h2 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--accent-2);letter-spacing:-.01em;font-variation-settings:normal}
-h1 em{font-size:1.08em;line-height:.8}
-.line{display:block;overflow:hidden;padding-bottom:.04em}
-.line > span{display:inline-block}
-.hero-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:34px}
-.hero-sub{max-width:44ch;color:var(--ink-2);font-size:clamp(16px,1.3vw,19px);margin:0}
-.hero-sub strong{color:var(--ink);font-weight:600}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.hud{position:absolute;left:0;right:0;bottom:22px;pointer-events:none}
-.hud .wrap{display:flex;justify-content:space-between;color:var(--muted)}
-.hud .tc{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.corner{position:absolute;width:22px;height:22px;border-color:rgba(239,232,220,.35);border-style:solid;border-width:0;pointer-events:none}
-.corner.tl{top:88px;left:var(--gutter);border-top-width:1px;border-left-width:1px}
-.corner.tr{top:88px;right:var(--gutter);border-top-width:1px;border-right-width:1px}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,9,9,.92) 0,rgba(11,9,9,.55) 48%,rgba(11,9,9,.15) 100%),linear-gradient(0deg,rgba(11,9,9,.95) 0,transparent 30%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:end;width:100%;padding-block:48px 56px}
+.hero h1{font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:clamp(2.9rem,7vw,7rem);line-height:.88}
+.hero h1 em{font-size:1.06em}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--ink-2);font-size:14px}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.5 2.4L12 5.3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hero-photo{justify-self:end;align-self:end;width:auto;height:min(76svh,620px);margin-bottom:-56px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 
-/* ---------- sections ---------- */
-main > section{position:relative}
-.sec{padding-block:clamp(88px,12vh,140px)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(32px,5vh,56px);flex-wrap:wrap}
-h2{margin:0;font-weight:800;font-variation-settings:"wdth" 66;text-transform:uppercase;font-size:clamp(2.4rem,6.2vw,6rem);line-height:.9;letter-spacing:-.005em}
-.sec-note{color:var(--ink-2);max-width:38ch;margin:0}
-.kicker{color:var(--muted);margin-bottom:16px;display:block}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pain{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pain b{display:block;font-size:19px;line-height:1.25;margin-bottom:10px}
+.pain p{margin:0;color:var(--ink-2);font-size:15px}
+.pain .fix{display:block;margin-top:14px;color:var(--accent-2);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 
-/* reel */
-.reel{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,40px);align-items:end}
-.reel-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--bg-3);border:1px solid var(--line);cursor:pointer}
-.reel-frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.reel-frame:hover img{transform:scale(1.03)}
-.reel-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,9,7,.7))}
-.play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--ease),background .3s}
-.play:hover{transform:translate(-50%,-50%) scale(1.06);background:var(--accent-2)}
-.play svg{width:28px;height:28px;margin-left:4px}
-.reel-tc{position:absolute;z-index:2;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;color:var(--ink-2)}
-.reel-meta{display:grid;gap:0;border-top:1px solid var(--line)}
-.reel-meta div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-.reel-meta dt{color:var(--muted)} .reel-meta dd{margin:0;text-align:right}
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc{display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
+.svc:hover{border-color:var(--accent);transform:translateY(-3px)}
+.svc-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.svc-media img,.svc-media video{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.svc-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.svc h3{font-size:24px;font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;line-height:1}
+.svc p{margin:0;color:var(--ink-2);font-size:15.5px}
+.svc .for{font-size:14px;color:var(--muted)} .svc .for b{color:var(--ink-2);font-weight:500}
+.svc .ask{margin-top:auto;align-self:flex-start;background:none;border:0;padding:10px 0 0;color:var(--accent-2);font:600 15px var(--display);cursor:pointer}
+.svc .ask:hover{color:#fff}
 
-/* work list */
-.work{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:56px minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.9fr) 90px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:color .3s}
-.row .idx{color:var(--muted)}
-.row h3{margin:0;font-weight:700;font-variation-settings:"wdth" 80;font-size:clamp(22px,2.3vw,34px);line-height:1.05;text-transform:uppercase;transition:transform .4s var(--ease),color .3s}
-.row .meta{color:var(--ink-2);font-size:15px}
-.row .views{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-2);text-align:right;font-variant-numeric:tabular-nums}
-.row .yr{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right}
-.row .thumb{display:none}
-.work:hover .row{color:var(--muted)}
-.work:hover .row h3{color:var(--muted)}
-.work .row:hover{color:var(--ink)}
-.work .row:hover h3{color:var(--accent-2);transform:translateX(10px)}
-.preview{position:fixed;left:0;top:0;z-index:40;width:min(30vw,420px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid var(--line-2);background:var(--bg-3)}
-.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.preview img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.preview .mono{position:absolute;left:12px;bottom:10px;color:var(--ink)}
+/* proof / work */
+.reel-frame{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;margin-bottom:28px}
+.reel-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-frame .badge{position:absolute;left:16px;top:16px;z-index:2;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:999px;color:#fff}
+.reel-frame .bigplay{position:absolute;z-index:2;right:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border-radius:999px;padding:12px 18px;font:600 15px var(--display)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--ink-2);font:500 14px var(--display);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wk-card[hidden]{display:none}
 
-/* craft (3D, pinned with sticky) */
-.craft{height:340vh;background:var(--bg-2);border-block:1px solid var(--line)}
-.craft-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.craft-stage .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:40px;padding-top:72px}
-.craft-gl{position:absolute;inset:0;left:38%;pointer-events:none}
-.craft-gl canvas{width:100%!important;height:100%!important}
-.craft-fallback{position:absolute;right:12%;top:50%;width:38vmin;height:38vmin;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#d9d2c8 12%,#6b645b 45%,#1a1611 70%);box-shadow:0 0 120px rgba(255,106,43,.25);display:none}
-.no-gl .craft-fallback{display:block}
-.craft-copy{position:relative;z-index:2}
-.chapters{position:relative;display:grid;margin-top:28px}
-.chapter{grid-area:1/1;max-width:46ch;opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.chapter.on{opacity:1;transform:none}
-.chapter .n{color:var(--accent);display:block;margin-bottom:12px}
-.chapter h3{margin:0 0 14px;font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;font-size:clamp(34px,4.4vw,64px);line-height:.92}
-.chapter p{margin:0 0 18px;color:var(--ink-2);font-size:18px}
-.chapter ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.chapter li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
-.ticks{display:flex;gap:10px;margin-top:28px}
-.tick{flex:1;max-width:120px;height:2px;background:var(--line-2);position:relative;overflow:hidden}
-.tick i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-.ticks-l{display:flex;gap:10px;margin-top:10px}
-.ticks-l span{flex:1;max-width:120px;color:var(--muted)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{border-top:2px solid var(--accent);padding-top:18px}
+.step .n{font-family:var(--mono);color:var(--accent-2);font-size:13px}
+.step b{display:block;font-size:22px;margin:8px 0 8px;line-height:1.15}
+.step p{margin:0;color:var(--ink-2);font-size:15.5px}
 
-/* numbers */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.stat{padding:30px 24px 0 0;border-right:1px solid var(--line)}
-.stat + .stat{padding-left:24px}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-weight:800;font-variation-settings:"wdth" 64;font-size:clamp(48px,6.4vw,104px);line-height:.9;letter-spacing:-.01em}
-.stat b sup{font-size:.4em;color:var(--accent);vertical-align:top;margin-left:4px}
-.stat span{display:block;color:var(--ink-2);margin-top:12px;max-width:22ch}
-.tools{margin-top:clamp(48px,8vh,88px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools .mono{color:var(--muted);margin-right:8px}
-.chip{border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;font-size:15px;color:var(--ink-2)}
+/* packages (calm zone) */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pack{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;background:var(--bg-2)}
+.pack.hot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pack .tag{align-self:flex-start;background:var(--accent);color:#fff;border-radius:999px;padding:4px 10px;font:600 12px var(--display);margin-bottom:14px}
+.pack h3{font-size:26px;font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase}
+.pack .for{margin:6px 0 18px;color:var(--muted);font-size:15px}
+.pack.hot .for,.pack.hot li{color:#3d3532}
+.pack ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.pack li{display:flex;gap:10px;color:var(--ink-2);font-size:15.5px}
+.pack li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--accent)}
+.pack .price{font-weight:800;font-variation-settings:"wdth" 70;font-size:30px;margin-bottom:18px}
+.pack .btn{margin-top:auto}
+.pack.hot .btn-line{border-color:rgba(11,9,9,.3);color:var(--bg)}
+.note{margin-top:18px;color:var(--muted);font-size:14px}
 
-/* rates (calm zone: nothing moves here) */
-.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.rate{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;background:var(--bg-2)}
-.rate.feature{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rate.feature .r-list li,.rate.feature .r-for{color:#3b342c}
-.rate.feature .r-list li::before{background:var(--accent)}
-.rate h3{margin:0 0 4px;font-size:22px;font-weight:700;font-variation-settings:"wdth" 85;text-transform:uppercase}
-.r-for{color:var(--muted);margin:0 0 26px;font-size:15px}
-.r-price{font-weight:800;font-variation-settings:"wdth" 70;font-size:56px;line-height:1;letter-spacing:-.01em}
-.r-price small{font:500 15px var(--display);letter-spacing:0;margin-left:6px;opacity:.7}
-.r-list{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:12px;font-size:16px;color:var(--ink-2)}
-.r-list li{display:flex;gap:12px;align-items:baseline}
-.r-list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.rate .btn{margin-top:auto;justify-content:center}
-.rate.feature .btn-ghost{border-color:rgba(20,11,5,.3);color:var(--bg)}
-.rate.feature .btn-ghost:hover{background:rgba(20,11,5,.06);border-color:var(--bg)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about-photo{background:radial-gradient(ellipse at 50% 70%,rgba(225,19,27,.35),transparent 65%);border-radius:var(--r);display:flex;justify-content:center;padding-top:20px;border:1px solid var(--line)}
+.about-photo img{width:min(100%,380px);height:auto}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.stat{padding:18px 12px 18px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;font-weight:800;font-variation-settings:"wdth" 64;font-size:clamp(40px,4.2vw,64px);line-height:.95}
+.stat b sup{color:var(--accent);font-size:.45em}
+.stat span{color:var(--ink-2);font-size:14.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink-2)}
 
-/* contact */
-.contact{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;isolation:isolate}
-.contact-art{position:absolute;inset:0;z-index:-1;opacity:.55}
-.contact-art img{width:100%;height:100%;object-fit:cover}
-.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 60%,rgba(11,9,7,.2),rgba(11,9,7,.9) 70%)}
-.big-mail{display:inline-block;margin-top:34px;font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(28px,5.4vw,84px);line-height:1;letter-spacing:-.005em;color:var(--accent-2);word-break:break-word}
-.big-mail span{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;transition:background-size .5s var(--ease)}
-.big-mail:hover span{background-size:100% 3px}
-.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent-2);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--ink-2);max-width:70ch}
 
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:90;background:rgba(5,4,3,.92);display:none;align-items:center;justify-content:center;padding:var(--gutter)}
-.modal.open{display:flex}
-.modal-box{width:min(1200px,100%);aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;position:relative;display:grid;place-items:center;border:1px solid var(--line)}
-.modal-box iframe,.modal-box video{width:100%;height:100%;border:0}
-.modal-empty{text-align:center;color:var(--ink-2);padding:24px}
-.modal-close{position:absolute;top:16px;right:16px;z-index:2}
+/* quote */
+.quote{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.direct{display:grid;gap:14px;margin-top:26px}
+.direct .mail{font-weight:800;font-variation-settings:"wdth" 72;font-size:clamp(22px,2.6vw,34px);color:var(--accent-2);word-break:break-word}
+.form{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;color:var(--ink-2);font-weight:500}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font:400 16px var(--display)}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.field .err{color:var(--accent-2);font-size:13px;min-height:1em}
+.form .btn{grid-column:1/-1;justify-self:start}
+.sent{grid-column:1/-1;border:1px solid var(--line-2);border-radius:10px;padding:16px;color:var(--ink-2);font-size:15px}
+.sent pre{white-space:pre-wrap;font:13px/1.5 var(--mono);color:var(--ink);margin:10px 0 0;max-height:200px;overflow:auto}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:underline}
 
 
-/* ---------- Ariel additions ---------- */
-.mark .red{color:var(--red);margin-right:6px}
-.mark i{background:var(--red);box-shadow:0 0 14px var(--red)}
-.hero-photo{position:absolute;z-index:-1;right:max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));bottom:0;height:min(74svh,600px);width:auto;max-width:none;
-  filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));
-  -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 22%);mask-composite:intersect}
-.js-motion .hero-photo{opacity:0}
-.hero-foot{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;margin-top:26px}
-.reel-frame{display:block}
-.reel-frame:hover .play{transform:translate(-50%,-50%) scale(1.06);background:var(--accent-2)}
-.xp-when{color:var(--accent);margin-bottom:18px;display:block}
-.rate.feature .xp-when{color:#b3121a}
-.xp-body{margin:0;color:var(--ink-2);font-size:16px}
-.rate.feature .xp-body{color:#3b342c}
-.rate .r-for{margin-bottom:18px}
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.edu div{border-top:1px solid var(--line-2);padding-top:16px;display:grid;gap:4px}
-.edu .mono{color:var(--muted)}
-.edu b{font-weight:700;font-size:18px}
-.edu span:last-child{color:var(--ink-2);font-size:15px}
-.contact-loc{color:var(--ink-2);margin:18px 0 0;max-width:46ch}
-@media (max-width:1080px){ .hero-photo{height:min(62svh,520px);opacity:.9} .edu{grid-template-columns:1fr} }
-@media (max-width:760px){
-  .hero-photo{right:-14%;top:76px;bottom:auto;height:min(40svh,330px);opacity:.6;
-    -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 88%),linear-gradient(90deg,transparent 0,#000 30%);
-    mask-image:linear-gradient(180deg,#000 40%,transparent 88%),linear-gradient(90deg,transparent 0,#000 30%)}
-  .hero-sub{text-shadow:0 1px 12px rgba(11,9,7,.9)}
+/* short-form samples */
+.sfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sf{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:start}
+.sf-phone{position:relative;padding:0;width:100%;aspect-ratio:9/16;border-radius:24px;border:6px solid #241c1c;background:#000;overflow:hidden;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .3s var(--ease),border-color .3s}
+.sf-phone:hover{transform:translateY(-4px);border-color:var(--accent)}
+.sf-phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sf-sound{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font:600 12px var(--display);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.sf-info h3{font-size:22px;font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;line-height:1}
+.sf-info .mono{color:var(--accent-2);margin:6px 0 12px}
+.sf-info ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink-2)}
+.sf-info li b{display:block;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,6vh,60px);border-top:1px solid var(--line)}
+.skills div{padding:18px 16px 0 0;display:grid;gap:4px}
+.skills b{font-size:17px} .skills span{color:var(--ink-2);font-size:14.5px}
+@media (max-width:1180px){.sfs{grid-template-columns:1fr;max-width:640px}.sf{grid-template-columns:minmax(0,200px) minmax(0,1fr)}}
+@media (max-width:700px){.sf{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px}.skills{grid-template-columns:1fr 1fr;row-gap:18px}}
+
+/* phone CTA bar */
+.mbar{display:none}
+
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-photo{position:absolute;right:-6%;bottom:0;height:52svh;opacity:.4;z-index:-1;margin:0}
+  .pains{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services,.packs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .about,.quote{grid-template-columns:1fr}
+  .avail{display:none}
 }
-
+@media (max-width:700px){
+  body{font-size:16px;padding-bottom:72px}
+  .menu a:not(.btn){display:none}
+  .hero{min-height:auto}
+  .hero .wrap{padding-block:40px 48px}
+  .cta-row .btn{flex:1 1 100%}
+  .pains,.services,.packs,.steps{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .form .btn{justify-self:stretch}
+  .about-photo img{width:min(80%,300px)}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(11,9,9,.95);border-top:1px solid var(--line-2)}
+  .mbar .btn{flex:1;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---- selected work (shared) ---- */
 .wk-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -270,390 +235,263 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media (max-width:1100px){.wk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wk-ai{grid-template-columns:1fr}.wk-meta span:not(.wk-n){display:none}}
 
-.ai-h{margin:0 0 16px;font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;font-size:clamp(30px,3.6vw,54px);line-height:.95}
-.ai-h em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--accent-2);font-variation-settings:normal}
-.ch-img{display:block;width:120px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line-2);margin-bottom:18px}
-@media (max-width:760px){.ch-img{display:none}}
-
-
-.reel-frame{padding:0;width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}
-.reel-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.reel-frame:hover video{transform:scale(1.02)}
-.reel-frame .play{opacity:.92}
-.reel-frame .reel-tc{top:14px;bottom:auto}
-.reel-frame::after{background:linear-gradient(180deg,rgba(11,9,7,.55),transparent 22%)}
-.reel{align-items:stretch}
-.reel-side{display:grid;grid-template-rows:1fr auto;gap:18px;min-width:0}
-.mini-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
-.mini{position:relative;padding:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;min-height:0;transition:border-color .3s,transform .3s var(--ease)}
-.mini:hover{border-color:var(--accent);transform:translateY(-3px)}
-.mini video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mini::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.8))}
-.mini .mono{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;color:#fff;font-size:10.5px;text-align:left}
-@media (max-width:1080px){.reel-side{grid-template-rows:auto auto}.mini-row{grid-template-columns:repeat(2,minmax(0,220px));}.mini{aspect-ratio:9/16}}
-
-/* entrance (only when JS + motion allowed) */
-.js-motion [data-enter]{opacity:0}
-.js-motion .line > span{transform:translateY(105%)}
-
-/* ---------- responsive ---------- */
-@media (max-width: 1080px){
-  .row{grid-template-columns:44px minmax(0,1fr) minmax(0,.8fr) 96px;}
-  .row .fmt{display:none}
-  .reel{grid-template-columns:1fr}
-  .reel-meta{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(3){padding-left:0}
-  .stat:nth-child(n+3){padding-top:30px;margin-top:30px;border-top:1px solid var(--line)}
-  .rates{grid-template-columns:1fr;max-width:640px}
-}
-@media (max-width: 760px){
-  body{font-size:16px}
-  .nav-links{display:none}
-  .menu-btn{display:inline-flex;align-items:center}
-  .corner{display:none}
-  .hero-cta{width:100%}
-  .hero-cta .btn{flex:1 1 100%;justify-content:center}
-  .hud .wrap span:nth-child(2){display:none}
-  .row{grid-template-columns:36px minmax(0,1fr);gap:6px 12px;padding:22px 0}
-  .row .meta.client{grid-column:2}
-  .row .views{grid-column:2;text-align:left}
-  .row .thumb{display:block;grid-column:1 / -1;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
-  .row .thumb img{width:100%;height:100%;object-fit:cover}
-  .preview{display:none}
-  .reel-meta{grid-template-columns:1fr}
-  .play{width:72px;height:72px}
-  .craft-stage .wrap{grid-template-columns:1fr;align-items:end;padding-bottom:48px}
-  .craft-gl{left:0;top:72px;bottom:auto;height:36svh}
-  .craft-fallback{right:50%;transform:translate(50%,-80%);width:52vw;height:52vw}
-  .craft-copy h2{font-size:2.3rem}
-  .chapters{margin-top:18px}
-  .chapter h3{font-size:30px}
-  .chapter ul{display:none}
-  .chapter p{font-size:16px}
-  .stats{grid-template-columns:1fr}
-  .stat{border-right:0;padding:24px 0 0!important;margin-top:0!important;border-top:0!important}
-  .stat + .stat{border-top:1px solid var(--line)!important;margin-top:24px!important}
-  .socials .btn{flex:1 1 calc(50% - 10px);justify-content:center}
-}
-
-/* reduced motion: everything rests, nothing hidden */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .craft{height:auto}
-  .craft-stage{position:relative;height:auto;padding-block:120px}
-  .craft-stage .wrap{grid-template-columns:1fr;height:auto}
-  .craft-gl{position:relative;inset:auto;height:50vh}
-  .chapters{gap:48px}
-  .chapter{grid-area:auto;opacity:1;transform:none}
-  .ticks,.ticks-l{display:none}
-}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Ariel Cabrito, home"><i></i><span class="red">Ariel</span>Cabrito</a>
-    <nav class="nav-links" aria-label="Main">
-      <a class="ulink" href="#reel">Work</a>
-      <a class="ulink" href="#craft">Services</a>
-      <a class="ulink" href="#experience">Experience</a>
-      <a class="btn btn-solid" href="#contact">Hire me</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
-  </div>
-</header>
-<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
-  <a href="#reel">Work</a><a href="#craft">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-</div>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Ariel Cabrito, back to top"><b>Ariel</b> Cabrito</a>
+  <nav class="menu" aria-label="Main">
+    <span class="avail">Taking new projects</span>
+    <a href="#shortform">Short-form</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">How it works</a><a href="#faq">FAQ</a>
+    <a class="btn btn-red" href="#quote">Get a free quote</a>
+  </nav>
+</div></header>
 
 <main id="main">
-  <!-- HERO — generative background: Projector Drift, seed 2408 · photo: ariel.webp (from the graphic design resume) -->
-  <section class="hero" id="top" data-enter>
+  <section class="hero" id="top">
     <div class="hero-art" id="heroArt"></div>
-    <img class="hero-photo" src="ariel.webp" alt="Ariel Cabrito in a red cap, looking up and to the right" width="437" height="545">
-    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="eyebrow mono" data-enter><span class="rec">Rec</span><span>Video editor &amp; motion graphics — Alaminos City, PH / remote</span></div>
-      <h1 aria-label="Stories cut to keep people watching.">
-        <span class="line" aria-hidden="true"><span>Stories cut</span></span>
-        <span class="line" aria-hidden="true"><span>to keep people</span></span>
-        <span class="line" aria-hidden="true"><span><em>watching.</em></span></span>
-      </h1>
-      <div class="hero-foot">
-        <p class="hero-sub" data-enter>I'm Ariel Cabrito. I edit video and build motion graphics for health &amp; wellness brands, weddings and companies, with <strong>10 years in post-production</strong> and every project delivered on time, remotely, for clients worldwide.</p>
-        <div class="hero-cta" data-enter>
-          <a class="btn btn-solid" href="#reel"><span class="dot"></span>Watch my work</a>
-          <a class="btn btn-ghost" href="#contact">Hire me</a>
+      <div>
+        <span class="kicker mono">Video editor for brands, creators &amp; small businesses</span>
+        <h1>Videos that stop the scroll <em>and sell.</em></h1>
+        <p class="lead">Send me your footage and your goal. I'll turn it into ads, reels and stories people watch to the end. <strong>10+ years in post-production</strong>, working remotely with clients worldwide.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="#quote">Get a free quote</a>
+          <a class="btn btn-line" href="#shortform">▶ See short-form edits</a>
         </div>
+        <div class="proof"><span>Ads, reels, YouTube &amp; AI video</span><span>Delivered on time</span><span>English &amp; Filipino</span></div>
       </div>
+      <img class="hero-photo" src="ariel.webp" alt="Ariel Cabrito, video editor, in a red cap" width="437" height="545">
     </div>
-    <div class="hud mono" aria-hidden="true"><div class="wrap"><span class="tc" id="tc">TC 00:00:00:00</span><span>Premiere Pro · After Effects</span><span>Seed 2408</span></div></div>
   </section>
 
-  <!-- SHOWREEL — cut from Ariel's clips (media/showreel.mp4) -->
-  <section class="sec" id="reel">
+  <section class="sec" id="shortform">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="kicker mono">01 — Showreel</span><h2 class="reveal">Watch the <em>work</em></h2></div>
-        <p class="sec-note">Forty-six seconds, opening with my ads and promos, then every series I edit: Filipino Mythos, AI drama and Pinky and Browny. Tap the reel or any clip to watch it big.</p>
+      <div class="head"><div><span class="kicker mono">Short-form samples</span><h2>Edits that <em>hold attention</em></h2></div>
+        <p class="lead" style="margin:0">Three vertical edits cut from my own footage to show hooks, pacing, captions and sound. Each one is built for Reels, TikTok and Shorts.</p></div>
+      <div class="sfs">
+        <article class="sf">
+          <button class="sf-phone" type="button" data-video="media/short-comedy.mp4" data-title="Comedy reel: Pinky and Browny · 15 s" aria-label="Play Comedy reel with sound">
+            <video muted loop playsinline preload="none" poster="media/short-comedy-poster.webp" aria-hidden="true"><source src="media/short-comedy.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <div class="sf-info"><h3>Comedy reel</h3><p class="mono">Pinky and Browny · 15 s</p><ul><li><b>0:00</b> Hook: a question the viewer needs answered</li><li><b>Cuts</b> A new shot every 1–1.4 s, punch-in zooms</li><li><b>Captions</b> Two to three words at a time, red on the twist</li><li><b>Sound</b> Character audio, whooshes on cuts, a boom on the payoff</li></ul></div>
+        </article>
+        <article class="sf">
+          <button class="sf-phone" type="button" data-video="media/short-horror.mp4" data-title="Horror teaser: Filipino Mythos · 15 s" aria-label="Play Horror teaser with sound">
+            <video muted loop playsinline preload="none" poster="media/short-horror-poster.webp" aria-hidden="true"><source src="media/short-horror.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <div class="sf-info"><h3>Horror teaser</h3><p class="mono">Filipino Mythos · 15 s</p><ul><li><b>0:00</b> Hook: "Caught on CCTV at 2:47 AM"</li><li><b>Cuts</b> Ten shots in 13 seconds, building dread</li><li><b>Captions</b> Top of frame, story told line by line</li><li><b>Sound</b> Low booms, a riser into the reveal</li></ul></div>
+        </article>
+        <article class="sf">
+          <button class="sf-phone" type="button" data-video="media/short-ad.mp4" data-title="Ad cut-down: 30 s ad → 10 s · beat-synced" aria-label="Play Ad cut-down with sound">
+            <video muted loop playsinline preload="none" poster="media/short-ad-poster.webp" aria-hidden="true"><source src="media/short-ad.mp4" type="video/mp4"></video>
+            <span class="sf-sound" aria-hidden="true">🔊 Tap for sound</span>
+          </button>
+          <div class="sf-info"><h3>Ad cut-down</h3><p class="mono">30 s ad → 10 s · beat-synced</p><ul><li><b>0:00</b> Hook: the viewer's problem, in their words</li><li><b>Cuts</b> Shots land on a 120 bpm beat</li><li><b>Captions</b> Top band, clear of the ad's own text</li><li><b>Sound</b> Synth beat with impacts on the hook and CTA</li></ul></div>
+        </article>
       </div>
-      <div class="reel">
-        <button class="reel-frame" id="reelFrame" type="button" data-video="media/showreel.mp4" data-title="Ariel Cabrito, Showreel 2026" aria-label="Play the 2026 showreel">
-          <video muted loop playsinline autoplay preload="metadata" poster="media/showreel-poster.webp" aria-hidden="true"><source src="media/showreel.mp4" type="video/mp4"></video>
-          <span class="play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg>
-          </span>
-          <span class="reel-tc mono" aria-hidden="true"><span>Showreel_2026_FINAL.mp4</span><span>00:00:46:11</span></span>
-        </button>
-        <div class="reel-side">
-          <div class="mini-row">
-            <button class="mini" type="button" data-video="media/browny-dance.mp4" data-title="Pinky &amp; Browny: Secret kitchen dance" aria-label="Play Pinky and Browny: Secret kitchen dance">
-              <video muted loop playsinline preload="none" poster="media/browny-dance-poster.webp" aria-hidden="true"><source src="media/browny-dance.mp4" type="video/mp4"></video>
-              <span class="mono">Pinky &amp; Browny</span>
-            </button>
-            <button class="mini" type="button" data-video="media/mythos-alley.mp4" data-title="Filipino Mythos: The man who vanished" aria-label="Play Filipino Mythos: The man who vanished">
-              <video muted loop playsinline preload="none" poster="media/mythos-alley-poster.webp" aria-hidden="true"><source src="media/mythos-alley.mp4" type="video/mp4"></video>
-              <span class="mono">Filipino Mythos</span>
-            </button>
-          </div>
-          <dl class="reel-meta">
-            <div><dt>Edit</dt><dd>Premiere Pro</dd></div>
-            <div><dt>Motion</dt><dd>After Effects</dd></div>
-            <div><dt>Design</dt><dd>Photoshop, Canva</dd></div>
-            <div><dt>Full portfolio</dt><dd><a class="ulink" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">Google Drive ↗</a></dd></div>
-          </dl>
-        </div>
+      <div class="skills">
+        <div><b>Pacing &amp; hooks</b><span>The first 2 seconds earn the next 10</span></div>
+        <div><b>Captions</b><span>Readable on mute, timed to the voice</span></div>
+        <div><b>Sound</b><span>SFX, music and mix, not just picture</span></div>
+        <div><b>Deadlines &amp; feedback</b><span>On-time delivery, notes welcome</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SELECTED WORK — real videos from Ariel's Drive (media/) -->
-  <section class="sec" id="selected">
+  <section class="sec" id="problems">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="kicker mono">02 — Selected work</span><h2 class="reveal">Twelve <em>cuts</em> I'm proud of</h2></div>
-        <p class="sec-note">AI series, animated shorts, ads and promos. Previews play muted; tap any one to watch it with sound.</p>
+      <div class="head"><div><span class="kicker mono">Sound familiar?</span><h2>You have footage. <em>Not the time.</em></h2></div>
+        <p class="lead" style="margin:0">Editing is the slow part. Hand it to someone who does it every day, and get back to running your business.</p></div>
+      <div class="pains">
+        <div class="pain"><b>People scroll past your videos</b><p>The first seconds don't grab anyone, so the rest never gets seen.</p><span class="fix">I cut a hook into the first 2 seconds</span></div>
+        <div class="pain"><b>Your ads look like everyone else's</b><p>Template edits and stock music make your brand easy to forget.</p><span class="fix">Custom pacing, titles and colour</span></div>
+        <div class="pain"><b>Hours of footage, no story</b><p>Interviews, events and B-roll sit on a drive because nobody has time to shape them.</p><span class="fix">I find the story and cut it tight</span></div>
+        <div class="pain"><b>Posting isn't consistent</b><p>Every video looks different, so your channel doesn't feel like one brand.</p><span class="fix">One look, templates, regular delivery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker mono">What I can do for you</span><h2>Services</h2></div>
+        <p class="lead" style="margin:0">Pick one, or combine them. Not sure what you need? Tell me your goal and I'll suggest the right format.</p></div>
+      <div class="services">
+        <article class="svc"><div class="svc-media"><img src="media/aircon-ad-poster.webp" alt="Frame from an aircon ad: a woman cooling off in front of a fan" width="540" height="675" loading="lazy"></div><div class="svc-body"><h3>Ads &amp; promos</h3><p>Product ads, promos and launch videos built to make people stop, understand and buy.</p><p class="for"><b>Good for:</b> product launches, paid social, promos</p><button class="ask" type="button" data-service="Ads &amp; promos">Ask about ads →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/thumb-coffee.webp" alt="A short-form video thumbnail with bold captions" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>Reels, TikTok &amp; Shorts</h3><p>Vertical videos with strong hooks, captions and pacing made for the feed.</p><p class="for"><b>Good for:</b> creators, coaches, wellness brands</p><button class="ask" type="button" data-service="Reels, TikTok &amp; Shorts">Ask about short-form →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/mythos-ep08-poster.webp" alt="Frame from a long-form drama episode" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>YouTube &amp; long-form</h3><p>Episodes, interviews and talks cut for story and retention, with sound design and a clean finish.</p><p class="for"><b>Good for:</b> YouTube channels, webinars, series</p><button class="ask" type="button" data-service="YouTube &amp; long-form">Ask about long-form →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/ahas-cover.webp" alt="Title design for the series Ang Taong Ahas" width="720" height="1280" loading="lazy"></div><div class="svc-body"><h3>Motion graphics</h3><p>Titles, lower thirds, logo animations and animated captions in After Effects, matched to your brand.</p><p class="for"><b>Good for:</b> intros, branding, explainer graphics</p><button class="ask" type="button" data-service="Motion graphics">Ask about motion →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/pinky-cupcake-poster.webp" alt="Two animated mice on a giant cupcake from the AI series Pinky and Browny" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>AI video production</h3><p>AI-generated scenes, characters and series, edited, scored and graded so they feel like real productions.</p><p class="for"><b>Good for:</b> storytelling channels, concept ads, animation</p><button class="ask" type="button" data-service="AI video production">Ask about AI video →</button></div></article>
+        <article class="svc"><div class="svc-media"><img src="media/food-grill-poster.webp" alt="Colour-graded food promo frame of chicken on a charcoal grill" width="540" height="960" loading="lazy"></div><div class="svc-body"><h3>Colour &amp; thumbnails</h3><p>Colour correction for video, photo retouching and thumbnails that get clicked. Ten years of Photoshop behind it.</p><p class="for"><b>Good for:</b> making footage look premium, YouTube thumbnails</p><button class="ask" type="button" data-service="Colour &amp; thumbnails">Ask about colour →</button></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker mono">Proof</span><h2>See the <em>work</em></h2></div>
+        <p class="lead" style="margin:0">Start with the 46-second showreel, then filter by the kind of video you need. Tap any clip to watch it with sound.</p></div>
+      <button class="reel-frame" type="button" data-video="media/showreel.mp4" data-title="Ariel Cabrito, Showreel 2026" aria-label="Play the 2026 showreel">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/showreel-poster.webp" aria-hidden="true"><source src="media/showreel.mp4" type="video/mp4"></video>
+        <span class="badge mono">Showreel 2026 · 46 s</span><span class="bigplay" aria-hidden="true">▶ Watch with sound</span>
+      </button>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button class="chip" type="button" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="ads">Ads &amp; promos</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="series">AI drama &amp; horror</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="animation">Animation</button>
       </div>
       <div class="wk-grid">
-        <button class="wk-card" type="button" data-video="media/mythos-ep08.mp4" data-title="Filipino Mythos: Ep. 08, scene 3" aria-label="Play Filipino Mythos: Ep. 08, scene 3">
-          <video muted loop playsinline preload="none" poster="media/mythos-ep08-poster.webp" aria-hidden="true"><source src="media/mythos-ep08.mp4" type="video/mp4"></video>
-          <span class="wk-meta"><b>Filipino Mythos</b><span>Ep. 08, scene 3</span><small>AI series · edit, sound</small></span>
-          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
-        </button>
-        <button class="wk-card" type="button" data-video="media/pinky-cupcake.mp4" data-title="Pinky &amp; Browny: The cupcake climb" aria-label="Play Pinky &amp; Browny: The cupcake climb">
-          <video muted loop playsinline preload="none" poster="media/pinky-cupcake-poster.webp" aria-hidden="true"><source src="media/pinky-cupcake.mp4" type="video/mp4"></video>
-          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cupcake climb</span><small>AI animated short</small></span>
-          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
-        </button>
-        <button class="wk-card" type="button" data-video="media/aircon-ad.mp4" data-title="Aircon ad: Beat the heat, 30 s" aria-label="Play Aircon ad: Beat the heat, 30 s">
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/aircon-ad.mp4" data-title="Aircon ad: Beat the heat, 30 s" aria-label="Play Aircon ad: Beat the heat, 30 s">
           <video muted loop playsinline preload="none" poster="media/aircon-ad-poster.webp" aria-hidden="true"><source src="media/aircon-ad.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Aircon ad</b><span>Beat the heat, 30 s</span><small>Commercial · motion</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/mythos-tanods.mp4" data-title="Filipino Mythos: The tanods and the winged creature" aria-label="Play Filipino Mythos: The tanods and the winged creature">
-          <video muted loop playsinline preload="none" poster="media/mythos-tanods-poster.webp" aria-hidden="true"><source src="media/mythos-tanods.mp4" type="video/mp4"></video>
-          <span class="wk-meta"><b>Filipino Mythos</b><span>The tanods and the winged creature</span><small>AI horror scene</small></span>
-          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
-        </button>
-        <button class="wk-card" type="button" data-video="media/pinky-snack.mp4" data-title="Pinky &amp; Browny: The cookie jar" aria-label="Play Pinky &amp; Browny: The cookie jar">
-          <video muted loop playsinline preload="none" poster="media/pinky-snack-poster.webp" aria-hidden="true"><source src="media/pinky-snack.mp4" type="video/mp4"></video>
-          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cookie jar</span><small>AI animated short</small></span>
-          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
-        </button>
-        <button class="wk-card" type="button" data-video="media/food-grill.mp4" data-title="Food promo: Dito nagsisimula ang sarap" aria-label="Play Food promo: Dito nagsisimula ang sarap">
+        <button class="wk-card" type="button" data-cat="ads" data-video="media/food-grill.mp4" data-title="Food promo: Dito nagsisimula ang sarap" aria-label="Play Food promo: Dito nagsisimula ang sarap">
           <video muted loop playsinline preload="none" poster="media/food-grill-poster.webp" aria-hidden="true"><source src="media/food-grill.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Food promo</b><span>Dito nagsisimula ang sarap</span><small>Promo · colour grade</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/mythos-alley.mp4" data-title="Filipino Mythos: The man who vanished" aria-label="Play Filipino Mythos: The man who vanished">
+        <button class="wk-card" type="button" data-cat="series" data-video="media/mythos-ep08.mp4" data-title="Filipino Mythos: Ep. 08, scene 3" aria-label="Play Filipino Mythos: Ep. 08, scene 3">
+          <video muted loop playsinline preload="none" poster="media/mythos-ep08-poster.webp" aria-hidden="true"><source src="media/mythos-ep08.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>Ep. 08, scene 3</span><small>AI series · edit, sound</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="animation" data-video="media/pinky-cupcake.mp4" data-title="Pinky &amp; Browny: The cupcake climb" aria-label="Play Pinky &amp; Browny: The cupcake climb">
+          <video muted loop playsinline preload="none" poster="media/pinky-cupcake-poster.webp" aria-hidden="true"><source src="media/pinky-cupcake.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cupcake climb</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="series" data-video="media/mythos-tanods.mp4" data-title="Filipino Mythos: The tanods and the winged creature" aria-label="Play Filipino Mythos: The tanods and the winged creature">
+          <video muted loop playsinline preload="none" poster="media/mythos-tanods-poster.webp" aria-hidden="true"><source src="media/mythos-tanods.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The tanods and the winged creature</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="animation" data-video="media/pinky-snack.mp4" data-title="Pinky &amp; Browny: The cookie jar" aria-label="Play Pinky &amp; Browny: The cookie jar">
+          <video muted loop playsinline preload="none" poster="media/pinky-snack-poster.webp" aria-hidden="true"><source src="media/pinky-snack.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cookie jar</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-cat="series" data-video="media/mythos-alley.mp4" data-title="Filipino Mythos: The man who vanished" aria-label="Play Filipino Mythos: The man who vanished">
           <video muted loop playsinline preload="none" poster="media/mythos-alley-poster.webp" aria-hidden="true"><source src="media/mythos-alley.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Filipino Mythos</b><span>The man who vanished</span><small>AI horror scene</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/browny-dance.mp4" data-title="Pinky &amp; Browny: Secret kitchen dance" aria-label="Play Pinky &amp; Browny: Secret kitchen dance">
+        <button class="wk-card" type="button" data-cat="animation" data-video="media/browny-dance.mp4" data-title="Pinky &amp; Browny: Secret kitchen dance" aria-label="Play Pinky &amp; Browny: Secret kitchen dance">
           <video muted loop playsinline preload="none" poster="media/browny-dance-poster.webp" aria-hidden="true"><source src="media/browny-dance.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Secret kitchen dance</span><small>AI animated short</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/mythos-tricycle.mp4" data-title="Filipino Mythos: Night ride" aria-label="Play Filipino Mythos: Night ride">
+        <button class="wk-card" type="button" data-cat="series" data-video="media/mythos-tricycle.mp4" data-title="Filipino Mythos: Night ride" aria-label="Play Filipino Mythos: Night ride">
           <video muted loop playsinline preload="none" poster="media/mythos-tricycle-poster.webp" aria-hidden="true"><source src="media/mythos-tricycle.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Filipino Mythos</b><span>Night ride</span><small>AI horror scene</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/pinky-jealous.mp4" data-title="Pinky &amp; Browny: Pinky gets jealous" aria-label="Play Pinky &amp; Browny: Pinky gets jealous">
+        <button class="wk-card" type="button" data-cat="animation" data-video="media/pinky-jealous.mp4" data-title="Pinky &amp; Browny: Pinky gets jealous" aria-label="Play Pinky &amp; Browny: Pinky gets jealous">
           <video muted loop playsinline preload="none" poster="media/pinky-jealous-poster.webp" aria-hidden="true"><source src="media/pinky-jealous.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Pinky gets jealous</span><small>AI animated short</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/mythos-mirror.mp4" data-title="Filipino Mythos: The mirror vlog" aria-label="Play Filipino Mythos: The mirror vlog">
+        <button class="wk-card" type="button" data-cat="series" data-video="media/mythos-mirror.mp4" data-title="Filipino Mythos: The mirror vlog" aria-label="Play Filipino Mythos: The mirror vlog">
           <video muted loop playsinline preload="none" poster="media/mythos-mirror-poster.webp" aria-hidden="true"><source src="media/mythos-mirror.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Filipino Mythos</b><span>The mirror vlog</span><small>AI found-footage scene</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
-        <button class="wk-card" type="button" data-video="media/mice-market.mp4" data-title="Pinky &amp; Browny: The tiny market" aria-label="Play Pinky &amp; Browny: The tiny market">
+        <button class="wk-card" type="button" data-cat="animation" data-video="media/mice-market.mp4" data-title="Pinky &amp; Browny: The tiny market" aria-label="Play Pinky &amp; Browny: The tiny market">
           <video muted loop playsinline preload="none" poster="media/mice-market-poster.webp" aria-hidden="true"><source src="media/mice-market.mp4" type="video/mp4"></video>
           <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The tiny market</span><small>AI animated short</small></span>
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
       </div>
-      <div class="wk-ai">
-        <div class="wk-ai-art">
-          <img src="media/mythos-poster.webp" alt="Filipino Mythos launch poster: the cast under a full moon, with the series logo" width="900" height="1350" loading="lazy">
-          <img src="media/ahas-cover.webp" alt="Ang Taong Ahas, episode 1 cover" width="720" height="1280" loading="lazy">
-        </div>
-        <div>
-          <span class="kicker mono">My AI series</span>
-          <h3 class="ai-h">Filipino Mythos &amp; <em>Pinky and Browny</em></h3>
-          <p class="sec-note" style="max-width:48ch">Filipino Mythos retells Philippine folklore as a cinematic horror series, starting with <i>Ang Taong Ahas</i>. Pinky and Browny is an animated comedy about two mice. I produce both with AI video tools, then edit, score, title and grade every episode myself.</p>
-          <div class="hero-cta" style="margin-top:24px"><a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">See more in my portfolio ↗</a></div>
-        </div>
-      </div>
+      <p class="note">More in my full portfolio on <a href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:underline">Google Drive ↗</a></p>
     </div>
   </section>
 
-
-  <!-- WORK — the kinds of video Ariel edits; each row opens the portfolio -->
-  <section class="sec" id="work">
+  <section class="sec" id="process">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="kicker mono">03 — What I edit</span><h2 class="reveal">Work for <em>every</em> story</h2></div>
-        <p class="sec-note">Seven kinds of projects I cut most often. Each one opens examples in the portfolio.</p>
-      </div>
-      <div class="work" id="workList">
-        <a class="row" data-src="media/thumb-label.webp" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="311" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">01</span><h3>Health &amp; wellness</h3><span class="meta client">Brand videos and social content</span><span class="meta fmt">Premiere Pro</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="77" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">02</span><h3>Weddings</h3><span class="meta client">Wedding films and highlight reels</span><span class="meta fmt">Premiere Pro</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" data-src="media/aircon-ad-poster.webp" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="1402" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">03</span><h3>Ads &amp; commercials</h3><span class="meta client">Product ads and brand videos</span><span class="meta fmt">Premiere Pro · After Effects</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="905" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">04</span><h3>Events</h3><span class="meta client">Event recaps and promos</span><span class="meta fmt">Premiere Pro</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" data-src="media/thumb-coffee.webp" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="2024" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">05</span><h3>Social media content</h3><span class="meta client">Reels, shorts and ads</span><span class="meta fmt">Premiere Pro · Canva</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" data-src="media/ahas-cover.webp" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" data-seed="58" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">06</span><h3>Motion graphics</h3><span class="meta client">Titles, animated graphics, logo reveals</span><span class="meta fmt">After Effects</span><span class="views">View ↗</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-        <a class="row" href="#selected" data-src="media/pinky-cupcake-poster.webp" data-seed="1" data-core="#e1131b" data-spill="#5c0a10">
-          <span class="idx mono">07</span><h3>AI films &amp; animation</h3><span class="meta client">Filipino Mythos, Pinky &amp; Browny</span><span class="meta fmt">AI video · Premiere Pro</span><span class="views">Watch ↑</span>
-          <span class="thumb"><img alt="" loading="lazy"></span>
-        </a>
-      </div>
-    </div>
-    <div class="preview" id="preview" aria-hidden="true"><img alt=""><span class="mono"></span></div>
-  </section>
-
-  <!-- CRAFT — Three.js object morphs per chapter on scroll -->
-  <section class="craft" id="craft" aria-label="Services">
-    <div class="craft-stage">
-      <div class="craft-gl" id="craftGL"></div>
-      <div class="craft-fallback" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="craft-copy">
-          <span class="kicker mono">04 — What I do</span>
-          <h2 class="reveal">Three <em>crafts,</em><br>one cut</h2>
-          <div class="chapters" id="chapters">
-            <article class="chapter on" data-i="0">
-              <img class="ch-img" src="media/mythos-ep08-poster.webp" alt="Frame from Filipino Mythos episode 8" width="540" height="960" loading="lazy"><span class="n mono">01 / Edit</span>
-              <h3>Story before software</h3>
-              <p>I find the story in your footage first, then cut for pace and clarity, with sound that carries every transition.</p>
-              <ul><li>Premiere Pro</li><li>Long-form</li><li>Reels &amp; shorts</li></ul>
-            </article>
-            <article class="chapter" data-i="1">
-              <img class="ch-img" src="media/ahas-cover.webp" alt="Ang Taong Ahas episode 1 title card" width="540" height="960" loading="lazy"><span class="n mono">02 / Motion</span>
-              <h3>Graphics that move with the cut</h3>
-              <p>Titles, captions and animated graphics built in After Effects and matched to your brand, so every video looks like it belongs to you.</p>
-              <ul><li>After Effects</li><li>Titles</li><li>Logo animation</li></ul>
-            </article>
-            <article class="chapter" data-i="2">
-              <img class="ch-img" src="media/food-grill-poster.webp" alt="Graded frame from a food promo: chicken on a charcoal grill" width="540" height="960" loading="lazy"><span class="n mono">03 / Colour</span>
-              <h3>Colour that holds together</h3>
-              <p>A decade of photo retouching and colour correction, applied to video: matched shots, true skin tones and one consistent look.</p>
-              <ul><li>Colour correction</li><li>Retouching</li><li>Photoshop</li></ul>
-            </article>
-          </div>
-          <div class="ticks" aria-hidden="true"><span class="tick"><i></i></span><span class="tick"><i></i></span><span class="tick"><i></i></span></div>
-          <div class="ticks-l mono" aria-hidden="true"><span>Edit</span><span>Motion</span><span>Colour</span></div>
-        </div>
+      <div class="head"><div><span class="kicker mono">How it works</span><h2>Four simple <em>steps</em></h2></div></div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><b>Tell me what you need</b><p>Fill in the quote form: the video, the goal, your deadline. I reply with questions and a quote.</p></div>
+        <div class="step"><span class="n">02</span><b>Send your footage</b><p>Share a Google Drive, Dropbox or WeTransfer link, plus your logo, fonts and any videos you like.</p></div>
+        <div class="step"><span class="n">03</span><b>Review the first cut</b><p>I send a first edit. You leave notes, and I refine it until it's right for your goal.</p></div>
+        <div class="step"><span class="n">04</span><b>Get your final files</b><p>You receive the finished video in the sizes you need: vertical, square and widescreen.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT — numbers taken from the resume -->
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker mono">Ways to work together</span><h2>Packages</h2></div>
+        <p class="lead" style="margin:0">Every project is different, so I quote after hearing what you need. These are the most common starting points.</p></div>
+      <div class="packs">
+        <article class="pack"><h3>Single video</h3><p class="for">One ad, promo or long-form edit</p><ul><li>Story, pacing and sound</li><li>Titles and captions</li><li>Colour correction</li><li>Export in the sizes you need</li></ul><p class="price">Get a quote</p><button class="btn btn-line ask" type="button" data-service="Single video">Ask about a single video</button></article>
+        <article class="pack hot"><span class="tag">Most requested</span><h3>Social pack</h3><p class="for">A batch of reels, TikToks or Shorts</p><ul><li>Hooks in the first seconds</li><li>Animated captions in your brand style</li><li>Cut-downs from your long videos</li><li>Ready to post on every platform</li></ul><p class="price">Get a quote</p><button class="btn btn-red ask" type="button" data-service="Social pack">Ask about a social pack</button></article>
+        <article class="pack"><h3>Monthly editor</h3><p class="for">Ongoing editing for your channel or brand</p><ul><li>A set number of videos each month</li><li>One consistent look and title pack</li><li>Priority turnaround</li><li>One editor who knows your brand</li></ul><p class="price">Get a quote</p><button class="btn btn-line ask" type="button" data-service="Monthly editor">Ask about monthly editing</button></article>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="kicker mono">05 — About</span><h2 class="reveal">Ten years <em>on the timeline</em></h2></div>
-        <p class="sec-note">I'm passionate about storytelling, creativity and continuous learning. I thrive working remotely with teams and clients around the world, and I deliver on time to a high standard.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>10<sup>+</sup></b><span>years in video production and post-production</span></div>
-        <div class="stat"><b>18</b><span>years at Virtual Wonders, 2008 to 2026</span></div>
-        <div class="stat"><b>6</b><span>years leading a team of designers and editors</span></div>
-        <div class="stat"><b>2</b><span>languages: Filipino (native), English (advanced)</span></div>
-      </div>
-      <div class="tools"><span class="mono">Tools</span><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">Photoshop</span><span class="chip">Canva</span><span class="chip">Figma</span></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE — a calm reading zone: nothing animates here -->
-  <section class="sec" id="experience" style="background:var(--bg-2);border-top:1px solid var(--line)">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="kicker mono">06 — Experience</span><h2>Junior to <em>team lead</em></h2></div>
-        <p class="sec-note">Eighteen years at Virtual Wonders, growing from junior designer to leading the creative team.</p>
-      </div>
-      <div class="rates">
-        <article class="rate feature">
-          <span class="mono xp-when">2020 – 2026</span>
-          <h3>Team Leader</h3><p class="r-for">Virtual Wonders</p>
-          <p class="xp-body">Led and supervised a team of designers and editors, keeping the workflow efficient and the output high quality.</p>
-        </article>
-        <article class="rate">
-          <span class="mono xp-when">2015 – 2020</span>
-          <h3>Sr. Graphic Designer</h3><p class="r-for">Virtual Wonders</p>
-          <p class="xp-body">Led the design and execution of creative assets for branding, marketing campaigns and digital content.</p>
-        </article>
-        <article class="rate">
-          <span class="mono xp-when">2008 – 2015</span>
-          <h3>Jr. Graphic Designer</h3><p class="r-for">Virtual Wonders</p>
-          <p class="xp-body">Created visual assets such as social media graphics, layouts and marketing materials.</p>
-        </article>
-      </div>
-      <div class="edu">
-        <div><span class="mono">2008 – 2010</span><b>Multimedia Design</b><span>ITOP Vocational</span></div>
-        <div><span class="mono">2014</span><b>Seminar</b><span>Graphika Manila</span></div>
-        <div><span class="mono">2020</span><b>Advanced Photoshop and Figma</b><span>Full course</span></div>
+    <div class="wrap about">
+      <div class="about-photo"><img src="ariel.webp" alt="Ariel Cabrito" width="437" height="545" loading="lazy"></div>
+      <div>
+        <span class="kicker mono">Who you'll work with</span>
+        <h2>Hi, I'm <em>Ariel.</em></h2>
+        <p class="lead">I'm a video editor and motion graphics designer from Alaminos City, Philippines. I spent 18 years at Virtual Wonders, growing from junior designer to team leader of designers and editors. Today I edit for health &amp; wellness brands, weddings and companies, and I produce my own AI series, <i>Filipino Mythos</i> and <i>Pinky and Browny</i>.</p>
+        <div class="stats">
+          <div class="stat"><b>10<sup>+</sup></b><span>years in video and post-production</span></div>
+          <div class="stat"><b>18</b><span>years at Virtual Wonders</span></div>
+          <div class="stat"><b>6</b><span>years leading designers and editors</span></div>
+          <div class="stat"><b>2</b><span>languages: Filipino and English</span></div>
+        </div>
+        <div class="tools"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Canva</span><span>Figma</span><span>AI video tools</span></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-art" aria-hidden="true"><img id="contactArt" alt=""></div>
+  <section class="sec" id="faq">
     <div class="wrap">
-      <span class="kicker mono">07 — Contact</span>
-      <h2 class="reveal">Got footage?<br><em>Let's cut it.</em></h2>
-      <a class="big-mail" href="mailto:arielcabrito2k7@gmail.com"><span>arielcabrito2k7@gmail.com</span></a>
-      <p class="contact-loc">Based in Alaminos City, Pangasinan, Philippines. Working remotely with clients worldwide.</p>
-      <div class="socials">
-        <button class="btn btn-solid" id="copyMail" type="button">Copy email</button>
-        <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">Open my portfolio ↗</a>
+      <div class="head"><div><span class="kicker mono">Before you ask</span><h2>Questions</h2></div></div>
+      <div class="faq">
+        <details><summary>How much does a video cost?</summary><p>It depends on the length, how much footage there is, and how much motion graphics you need. Send the quote form with your goal and deadline, and I'll reply with a clear price before any work starts.</p></details>
+        <details><summary>How fast can you deliver?</summary><p>Tell me your deadline in the form. I'll confirm whether I can meet it before we start, and I deliver on the date we agree.</p></details>
+        <details><summary>What do I need to send you?</summary><p>Your raw footage (a Drive, Dropbox or WeTransfer link), your logo and fonts if you have them, and one or two example videos you like. A short note about who the video is for helps a lot.</p></details>
+        <details><summary>Can you work with my time zone?</summary><p>Yes. I work remotely with clients around the world and reply by email. We can also schedule a call at a time that suits you.</p></details>
+        <details><summary>Do you make videos with AI?</summary><p>Yes. I produce AI-generated scenes, characters and full series, then edit, score and grade them. I can also mix AI shots into your real footage when you don't have the shot you need.</p></details>
+        <details><summary>Can I ask for changes?</summary><p>Yes. You review the first cut and send notes, and I refine the edit until it does what you need it to do.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="quote">
+    <div class="wrap quote">
+      <div>
+        <span class="kicker mono">Let's start</span>
+        <h2>Get a free <em>quote</em></h2>
+        <p class="lead">Tell me about your project. I'll reply with questions, a price and a delivery date. No commitment.</p>
+        <div class="direct">
+          <span class="mono" style="color:var(--muted)">Or email me directly</span>
+          <a class="mail" id="mail" href="mailto:arielcabrito2k7@gmail.com">arielcabrito2k7@gmail.com</a>
+          <div><button class="btn btn-line" id="copyMail" type="button">Copy email</button></div>
+          <span style="color:var(--ink-2);font-size:15px">Based in Alaminos City, Pangasinan, Philippines · working worldwide</span>
+        </div>
+      </div>
+      <form class="form" id="quoteForm" novalidate>
+        <div class="field"><label for="qName">Your name</label><input id="qName" name="name" autocomplete="name" required><span class="err" id="eName"></span></div>
+        <div class="field"><label for="qEmail">Your email</label><input id="qEmail" name="email" type="email" autocomplete="email" required><span class="err" id="eEmail"></span></div>
+        <div class="field"><label for="qService">What do you need?</label>
+          <select id="qService" name="service"><option>Ads &amp; promos</option><option>Reels, TikTok &amp; Shorts</option><option>YouTube &amp; long-form</option><option>Motion graphics</option><option>AI video production</option><option>Colour &amp; thumbnails</option><option>Single video</option><option>Social pack</option><option>Monthly editor</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="qBudget">Budget (USD)</label>
+          <select id="qBudget" name="budget"><option>Not sure yet</option><option>Under $250</option><option>$250 – $500</option><option>$500 – $1,000</option><option>$1,000 – $3,000</option><option>$3,000+</option><option>Monthly retainer</option></select></div>
+        <div class="field"><label for="qDeadline">Deadline</label><input id="qDeadline" name="deadline" type="date"></div>
+        <div class="field"><label for="qLink">Footage or example link (optional)</label><input id="qLink" name="link" type="url" placeholder="https://"></div>
+        <div class="field full"><label for="qMsg">About your project</label><textarea id="qMsg" name="message" required placeholder="What is the video for, who will watch it, and where will you post it?"></textarea><span class="err" id="eMsg"></span></div>
+        <button class="btn btn-red" type="submit">Send my request</button>
+        <div class="sent" id="sent" hidden></div>
+      </form>
     </div>
   </section>
 </main>
@@ -665,136 +503,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <button class="wk-close" id="wkClose" type="button">Close</button>
   </div>
 </div>
-<footer><div class="wrap"><span>© 2026 Ariel Cabrito</span><span class="mono"><a class="ulink" href="timeline/">Timeline version</a> · <a class="ulink" href="scene/">Film version</a></span><a class="mono ulink" href="art-lab.html">Background: Projector Drift · seed 2408 · open the art lab</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Ariel Cabrito · Video editor &amp; motion graphics</span><span>More styles: <a href="projector/">Projector</a> · <a href="timeline/">Timeline</a> · <a href="scene/">Film</a></span></div></footer>
+<div class="mbar"><a class="btn btn-line" href="#work">▶ Work</a><a class="btn btn-red" href="#quote">Get a free quote</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="art.js"></script>
 <script>
-/* ===== settings ===== */
-const HERO_ART = { seed: 2408, lines: 170, amplitude: 0.16, speed: 0.11, focus: 1.7, core: '#e1131b', warm: '#ffb4ae', spill: '#5c0a10' }; // from art-lab.html
-
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const root = document.documentElement;
-if (!reduce) root.classList.add('js-motion');
+if (window.ProjectorDrift) ProjectorDrift.mount(document.getElementById('heroArt'), Object.assign({ seed: 2408, lines: 150, amplitude: 0.16, speed: 0.11, focus: 1.7, core: '#e1131b', warm: '#ffb4ae', spill: '#5c0a10' }, reduce ? { animate: false, interactive: false } : {}));
 
-/* ===== hero art ===== */
-const heroArt = ProjectorDrift.mount(document.getElementById('heroArt'),
-  Object.assign({}, HERO_ART, reduce ? { animate: false, interactive: false } : {}));
-
-/* ===== generated stills (reel poster, project frames, contact) ===== */
-(async () => {
-  const rows = [...document.querySelectorAll('.row')];
-  for (const r of rows) {
-    const url = r.dataset.src || await ProjectorDrift.still({ seed: +r.dataset.seed, core: r.dataset.core, spill: r.dataset.spill, amplitude: 0.24, spread: 0.8, lines: 150 }, 800, 450);
-    r.dataset.img = url;
-    r.querySelector('.thumb img').src = url;
-  }
-  document.getElementById('contactArt').src = await ProjectorDrift.still({ seed: 2408, focus: 1.3, amplitude: 0.3, spread: 1, lines: 220, core: '#e1131b', spill: '#3a0508' }, 1600, 900);
-})();
-
-/* ===== hero photo: top aligned with the headline on wide screens ===== */
-const heroEl = document.querySelector('.hero'), heroPhoto = document.querySelector('.hero-photo'), heroH1 = document.querySelector('.hero h1');
-function sizePhoto() {
-  if (innerWidth <= 1080) { heroPhoto.style.height = ''; return; }
-  const top = heroH1.getBoundingClientRect().top - heroEl.getBoundingClientRect().top;
-  heroPhoto.style.height = Math.max(420, heroEl.offsetHeight - top) + 'px';
-}
-sizePhoto(); addEventListener('resize', sizePhoto); document.fonts && document.fonts.ready.then(sizePhoto);
-
-/* ===== timecode ===== */
-const tcEl = document.getElementById('tc'); const t0 = performance.now();
-const pad = (n) => String(n).padStart(2, '0');
-function tick() {
-  const s = (performance.now() - t0) / 1000;
-  tcEl.textContent = `TC ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(Math.floor(s) % 60)}:${pad(Math.floor(s * 24) % 24)}`;
-  if (!reduce) requestAnimationFrame(tick);
-}
-tick();
-
-/* ===== nav ===== */
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const menuBtn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
-menuBtn.addEventListener('click', () => {
-  const open = !sheet.classList.contains('open');
-  sheet.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
-  document.body.style.overflow = open ? 'hidden' : '';
-});
-sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuBtn.click()));
-
-/* ===== smooth scroll (Lenis, the single engine) + GSAP ===== */
-gsap.registerPlugin(ScrollTrigger);
-let lenis = null;
-if (!reduce && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.1 }); window.__lenis = lenis;
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
-  const id = a.getAttribute('href'); const el = id.length > 1 && document.querySelector(id);
-  if (!el) return; e.preventDefault();
-  if (lenis) lenis.scrollTo(el, { offset: id === '#top' ? 0 : 0 }); else el.scrollIntoView();
-  history.replaceState(null, '', id);
+/* work filters */
+const chips = [...document.querySelectorAll('.chip')], cardsEl = [...document.querySelectorAll('.wk-card')];
+chips.forEach(c => c.addEventListener('click', () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+  cardsEl.forEach(k => k.hidden = !(c.dataset.f === 'all' || k.dataset.cat === c.dataset.f));
 }));
 
-/* ===== hero entrance + masked heading reveals ===== */
-if (!reduce) {
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.to('.hero', { opacity: 1, duration: 0.01 })
-    .to('.hero .eyebrow', { opacity: 1, duration: 0.8 }, 0.1)
-    .fromTo('.hero-photo', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 1.6 }, 0.2)
-    .fromTo('.hero .line > span', { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1.3, stagger: 0.1 }, 0.15)
-    .to('.hero-sub', { opacity: 1, duration: 1 }, 0.7)
-    .to('.hero-cta', { opacity: 1, duration: 1 }, 0.85);
+/* "Ask about" buttons preselect the service and jump to the form */
+const sel = document.getElementById('qService');
+document.querySelectorAll('.ask').forEach(b => b.addEventListener('click', () => {
+  const want = b.dataset.service.replace(/&amp;/g, '&');
+  [...sel.options].forEach(o => { if (o.text === want) sel.value = o.value; });
+  document.getElementById('quote').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => document.getElementById('qName').focus({ preventScroll: true }), reduce ? 0 : 600);
+}));
 
-  // word-by-word masked reveal for section headings (accessible name kept on the h2)
-  document.querySelectorAll('h2.reveal').forEach((h) => {
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    const walk = (node) => {
-      [...node.childNodes].forEach((c) => {
-        if (c.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach((w) => {
-            if (!w) return;
-            if (/^\s+$/.test(w)) { frag.append(w); return; }
-            const m = document.createElement('span'); m.className = 'line'; m.style.display = 'inline-block'; m.setAttribute('aria-hidden', 'true');
-            const s = document.createElement('span'); s.textContent = w; m.append(s); frag.append(m);
-          });
-          c.replaceWith(frag);
-        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
-      });
-    };
-    walk(h);
-    gsap.fromTo(h.querySelectorAll('.line > span'), { yPercent: 105, y: 0 }, {
-      yPercent: 0, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
-      scrollTrigger: { trigger: h, start: 'top 85%', once: true }
-    });
+/* quote form: validate, then open an email to Ariel with the details filled in */
+const form = document.getElementById('quoteForm'), sent = document.getElementById('sent');
+const MAIL = 'arielcabrito2k7@gmail.com';
+function err(id, msg) { document.getElementById(id).textContent = msg; return !msg; }
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  const ok = [err('eName', f.name.trim() ? '' : 'Please add your name.'),
+    err('eEmail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email) ? '' : 'Please add an email I can reply to.'),
+    err('eMsg', f.message.trim().length > 10 ? '' : 'A sentence or two about the project helps me quote.')].every(Boolean);
+  if (!ok) { form.querySelector('.err:not(:empty)')?.previousElementSibling?.focus(); return; }
+  const body = `Name: ${f.name}\nEmail: ${f.email}\nService: ${f.service}\nBudget: ${f.budget}\nDeadline: ${f.deadline || 'Flexible'}\nLink: ${f.link || '-'}\n\n${f.message}`;
+  const href = `mailto:${MAIL}?subject=${encodeURIComponent('Quote request: ' + f.service)}&body=${encodeURIComponent(body)}`;
+  sent.hidden = false;
+  sent.innerHTML = '<b style="color:var(--ink)">Your email app should open with this request ready to send.</b> If it doesn\'t, copy it and send it to ' + MAIL + '.<pre></pre><button class="btn btn-line" type="button" id="copyReq" style="margin-top:12px">Copy request</button>';
+  sent.querySelector('pre').textContent = body;
+  sent.querySelector('#copyReq').addEventListener('click', async (ev) => {
+    try { await navigator.clipboard.writeText('To: ' + MAIL + '\n' + body); ev.target.textContent = 'Copied'; }
+    catch (x) { const r = document.createRange(); r.selectNodeContents(sent.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); ev.target.textContent = 'Selected, press Ctrl+C'; }
   });
-}
+  location.href = href;
+});
 
-/* ===== work list hover preview ===== */
-const preview = document.getElementById('preview'), pImg = preview.querySelector('img'), pTxt = preview.querySelector('.mono');
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (fine) {
-  let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
-  const loop = () => { cx += (px - cx) * 0.18; cy += (py - cy) * 0.18; preview.style.left = cx + 'px'; preview.style.top = cy + 'px'; raf = requestAnimationFrame(loop); };
-  document.querySelectorAll('.row').forEach((r) => {
-    r.addEventListener('mouseenter', (e) => {
-      if (r.dataset.img) pImg.src = r.dataset.img;
-      pTxt.textContent = r.querySelector('h3').textContent;
-      if (!raf) { cx = px = e.clientX; cy = py = e.clientY; raf = requestAnimationFrame(loop); }
-      preview.classList.add('on');
-    });
-    r.addEventListener('mouseleave', () => { preview.classList.remove('on'); cancelAnimationFrame(raf); raf = 0; });
-    r.addEventListener('mousemove', (e) => { px = e.clientX + 40; py = e.clientY; });
-  });
-}
-
+/* copy email */
+const copyBtn = document.getElementById('copyMail');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(MAIL); copyBtn.textContent = 'Email copied'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); getSelection().removeAllRanges(); getSelection().addRange(r); copyBtn.textContent = 'Email selected'; }
+  setTimeout(() => copyBtn.textContent = 'Copy email', 2200);
+});
 
 /* ---- selected work: preview in view, play with sound in a lightbox ---- */
 (function(){
@@ -820,153 +583,6 @@ if (fine) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
 })();
 
-/* ===== copy email (mailto may not open everywhere) ===== */
-const copyBtn = document.getElementById('copyMail');
-copyBtn.addEventListener('click', async () => {
-  const mail = 'arielcabrito2k7@gmail.com';
-  try { await navigator.clipboard.writeText(mail); copyBtn.textContent = 'Email copied'; }
-  catch (e) { const r = document.createRange(); r.selectNodeContents(document.querySelector('.big-mail span')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copyBtn.textContent = 'Email selected'; }
-  setTimeout(() => copyBtn.textContent = 'Copy email', 2200);
-});
-</script>
-
-<!-- ===== 3D craft object (Three.js) ===== -->
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const host = document.getElementById('craftGL');
-const section = document.getElementById('craft');
-const chapters = [...document.querySelectorAll('.chapter')];
-const ticks = [...document.querySelectorAll('.tick i')];
-
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-} catch (e) { section.classList.add('no-gl'); throw e; }
-const small = innerWidth < 768;
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-host.append(renderer.domElement);
-renderer.domElement.setAttribute('aria-hidden', 'true');
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-camera.position.set(0, 0, 6.2);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-const key = new THREE.PointLight(0xe1131b, 26, 20); key.position.set(3, 1.5, 2); scene.add(key);
-const rim = new THREE.PointLight(0xffffff, 10, 20); rim.position.set(-3, -1.5, 1.5); scene.add(rim);
-scene.add(new THREE.AmbientLight(0xffffff, 0.15));
-
-/* geometry: one welded sphere + three morph targets (the cut, the twist, the lens) */
-let base = new THREE.SphereGeometry(1, small ? 120 : 200, small ? 90 : 150);
-base.deleteAttribute('uv'); base.deleteAttribute('normal');
-base = mergeVertices(base);
-const P = base.attributes.position;
-const v = new THREE.Vector3();
-function shape(fn) {
-  const g = base.clone(); const a = g.attributes.position;
-  for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(P, i).normalize(); fn(v); a.setXYZ(i, v.x, v.y, v.z); }
-  g.computeVertexNormals(); return g;
-}
-const n = new THREE.Vector3(0.35, 1, 0.25).normalize();
-const sBase = shape((p) => { p.multiplyScalar(1 + 0.035 * Math.sin(3 * p.x + 2 * p.y) * Math.cos(3 * p.z)); });
-const sCut = shape((p) => {                 // EDIT: a sphere with one clean cut through it
-  const d = p.dot(n); if (d > 0.42) p.addScaledVector(n, -(d - 0.42) * 0.97);
-  p.multiplyScalar(1.04);
-});
-const sTwist = shape((p) => {               // MOTION: spiral ribs, stretched upward
-  const ang = Math.atan2(p.z, p.x);
-  const r = 1 + 0.13 * Math.sin(7 * ang + 5.5 * p.y) * Math.sqrt(1 - p.y * p.y);
-  p.set(p.x * r, p.y * 1.18, p.z * r);
-});
-const sLens = shape((p) => {                // COLOUR: a flattened lens with ripples
-  const rho = Math.hypot(p.x, p.z);
-  p.set(p.x * 1.32, p.y * 0.34 + Math.sign(p.y) * 0.035 * Math.cos(rho * 22), p.z * 1.32);
-});
-const geo = sBase;
-geo.morphAttributes.position = [sCut.attributes.position, sTwist.attributes.position, sLens.attributes.position];
-geo.morphAttributes.normal = [sCut.attributes.normal, sTwist.attributes.normal, sLens.attributes.normal];
-
-const mat = new THREE.MeshPhysicalMaterial({ color: 0xe8e2d8, metalness: 1, roughness: 0.14, clearcoat: 0.7, clearcoatRoughness: 0.18, envMapIntensity: 2.2 });
-const mesh = new THREE.Mesh(geo, mat);
-mesh.rotation.set(0.25, -0.4, 0.1);
-scene.add(mesh);
-
-const tints = [new THREE.Color(0xe9e6e4), new THREE.Color(0xffd6d6), new THREE.Color(0xe9e6e4)];
-
-function resize() {
-  const w = host.clientWidth, h = host.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  camera.position.z = w / h < 0.9 ? 7.4 : 6.2;
-}
-new ResizeObserver(resize).observe(host); resize();
-
-/* scroll progress -> morph weights */
-let progress = 0, shown = 0;
-const smooth = (x) => x * x * (3 - 2 * x);
-function weights(p) {
-  // 0..1 across three chapters: cut -> twist -> lens
-  const c = p * 3; const w = [0, 0, 0];
-  if (c < 1) w[0] = smooth(Math.min(1, c / 0.5));
-  else if (c < 2) { const t = smooth(Math.min(1, (c - 1) / 0.5)); w[0] = 1 - t; w[1] = t; }
-  else { const t = smooth(Math.min(1, (c - 2) / 0.5)); w[1] = 1 - t; w[2] = t; }
-  return w;
-}
-let active = 0;
-if (!reduce && window.ScrollTrigger) {
-  ScrollTrigger.create({
-    trigger: section, start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (st) => {
-      progress = st.progress;
-      const i = Math.min(2, Math.floor(progress * 3));
-      if (i !== active) { chapters[active].classList.remove('on'); chapters[i].classList.add('on'); active = i; }
-      ticks.forEach((t, k) => t.style.transform = `scaleX(${Math.max(0, Math.min(1, progress * 3 - k))})`);
-    }
-  });
-}
-
-/* render loop: only while on screen and tab visible */
-let running = false, visible = false, raf = 0, last = performance.now(), time = 0;
-const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-addEventListener('pointermove', (e) => { ptr.tx = (e.clientX / innerWidth - 0.5); ptr.ty = (e.clientY / innerHeight - 0.5); }, { passive: true });
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
-  shown += (progress - shown) * 0.12;
-  const w = weights(shown);
-  mesh.morphTargetInfluences[0] = w[0]; mesh.morphTargetInfluences[1] = w[1]; mesh.morphTargetInfluences[2] = w[2];
-  const c = shown * 3; const ci = Math.min(1.999, Math.max(0, c - 0.25));
-  mat.color.copy(tints[Math.floor(ci)]).lerp(tints[Math.min(2, Math.floor(ci) + 1)], smooth(ci % 1));
-  const breathe = 1 + 0.03 * Math.sin(time * 1.3);
-  mesh.scale.setScalar(breathe);
-  ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05;
-  mesh.rotation.y += dt * 0.25;
-  mesh.rotation.x = 0.25 + ptr.y * 0.35 + shown * 0.6;
-  mesh.rotation.z = 0.1 + ptr.x * 0.2;
-  renderer.render(scene, camera);
-  if (running) raf = requestAnimationFrame(frame);
-}
-function sync() {
-  const should = visible && !document.hidden && !reduce;
-  if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-  if (!should && running) { running = false; cancelAnimationFrame(raf); }
-}
-new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }).observe(section);
-document.addEventListener('visibilitychange', sync);
-if (reduce) { mesh.morphTargetInfluences[0] = 1; renderer.render(scene, camera); }
-renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); section.classList.add('no-gl'); running = false; });
 </script>
 </body>
 </html>

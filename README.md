@@ -1,9 +1,6 @@
-# Ariel Cabrito, video editor portfolio
+# Ariel Cabrito, video editor
 
-Static site, three versions:
-
-- `/` main version (projector beam hero, showreel, 3D services)
-- `/timeline/` editing-app version
-- `/scene/` film version
+- `/` — hire page: short-form samples, services, work, process, packages, FAQ, quote form
+- `/projector/`, `/timeline/`, `/scene/` — three more portfolio styles
 
 All video and images are in `media/`. Hosted with GitHub Pages from the `main` branch root.
