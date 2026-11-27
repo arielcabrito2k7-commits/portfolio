@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://arielcabrito2k7-commits.github.io/portfolio/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://arielcabrito2k7-commits.github.io/portfolio/og-image.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://arielcabrito2k7-commits.github.io/portfolio/media/showreel-poster.webp</video:thumbnail_loc>
+      <video:title>Ariel Cabrito Showreel 2026</video:title>
+      <video:description>Ads, short-form, AI series and animation edited by Ariel Cabrito, video editor and motion graphics designer.</video:description>
+      <video:content_loc>https://arielcabrito2k7-commits.github.io/portfolio/media/showreel.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+    </video:video>
+  </url>
+</urlset>
