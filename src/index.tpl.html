@@ -487,9 +487,10 @@ form.addEventListener('submit', (e) => {
   const body = `Name: ${f.name}\nEmail: ${f.email}\nProject: ${f.service}\n\n${f.message}`;
   const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Sending…';
   sent.hidden = true;
-  fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ access_key: FORM_KEY, subject: 'Portfolio enquiry: ' + f.service, from_name: 'Ariel Cabrito Portfolio',
-      name: f.name, email: f.email, replyto: f.email, project: f.service, message: f.message, botcheck: '' }) })
+  const fd = new FormData();
+  Object.entries({ access_key: FORM_KEY, subject: 'Portfolio enquiry: ' + f.service, from_name: 'Ariel Cabrito Portfolio',
+    name: f.name, email: f.email, replyto: f.email, project: f.service, message: f.message, botcheck: '' }).forEach(([k, v]) => fd.append(k, v));
+  fetch(FORM_ENDPOINT, { method: 'POST', body: fd })            // form-data: a simple request, no CORS preflight
     .then(r => r.json().then(j => ({ ok: r.ok && String(j.success) === 'true', j })))
     .then(({ ok }) => {
       if (!ok) throw new Error('not sent');
