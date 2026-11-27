@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<!--
+    THIS IS A TEMPLATE THAT SHOULD BE USED EVERY TIME AND MODIFIED.
+    WHAT TO KEEP:
+    ✓ Overall structure (header, sidebar, main content)
+    ✓ Anthropic branding (colors, fonts, layout)
+    ✓ Seed navigation section (always include this)
+    ✓ Self-contained artifact (everything inline)
+
+    WHAT TO CREATIVELY EDIT:
+    ✗ The p5.js algorithm (implement YOUR vision)
+    ✗ The parameters (define what YOUR art needs)
+    ✗ The UI controls (match YOUR parameters)
+
+    Let your philosophy guide the implementation.
+    The world is your oyster - be creative!
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projector Drift Lab</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    <script src="art.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Anthropic Brand Colors */
+        :root {
+            --anthropic-dark: #141413;
+            --anthropic-light: #faf9f5;
+            --anthropic-mid-gray: #b0aea5;
+            --anthropic-light-gray: #e8e6dc;
+            --anthropic-orange: #d97757;
+            --anthropic-blue: #6a9bcc;
+            --anthropic-green: #788c5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--anthropic-light) 0%, #f5f3ee 100%);
+            min-height: 100vh;
+            color: var(--anthropic-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar h1 {
+            font-family: 'Lora', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: var(--anthropic-mid-gray);
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        /* Control Sections */
+        .control-section {
+            margin-bottom: 32px;
+        }
+
+        .control-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--anthropic-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-section h3::before {
+            content: '•';
+            color: var(--anthropic-orange);
+            font-weight: bold;
+        }
+
+        /* Seed Controls */
+        .seed-input {
+            width: 100%;
+            background: var(--anthropic-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--anthropic-light-gray);
+            text-align: center;
+        }
+
+        .seed-input:focus {
+            outline: none;
+            border-color: var(--anthropic-orange);
+            box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.1);
+            background: white;
+        }
+
+        .seed-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .regen-button {
+            margin-bottom: 0;
+        }
+
+        /* Parameter Controls */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: var(--anthropic-light-gray);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #c86641;
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* Color Pickers */
+        .color-group {
+            margin-bottom: 16px;
+        }
+
+        .color-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            margin-bottom: 4px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-container input[type="color"] {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Buttons */
+        .button {
+            background: var(--anthropic-orange);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #c86641;
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.secondary {
+            background: var(--anthropic-blue);
+        }
+
+        .button.secondary:hover {
+            background: #5a8bb8;
+        }
+
+        .button.tertiary {
+            background: var(--anthropic-green);
+        }
+
+        .button.tertiary:hover {
+            background: #6b7b52;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .button-row .button {
+            flex: 1;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(20, 20, 19, 0.1);
+            background: white;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Responsive - Stack on mobile */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .canvas-area {
+                padding: 20px;
+            }
+        }
+            #canvas-container { aspect-ratio: 16 / 9; background: #0b0907; position: relative; }
+        #copy-out { width: 100%; margin-top: 10px; font-family: 'Courier New', monospace; font-size: 11px; padding: 8px; border-radius: 6px; border: 1px solid var(--anthropic-light-gray); min-height: 70px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>Projector Drift</h1>
+            <div class="subtitle">A beam of light as a noise field. Move your pointer through it. Tune here, then copy the settings into index.html.</div>
+
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="2408" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+            </div>
+
+            <div class="control-section">
+                <h3>Parameters</h3>
+                <div class="control-group">
+                    <label>Streamlines</label>
+                    <div class="slider-container">
+                        <input type="range" id="lines" min="40" max="320" step="10" value="170" oninput="updateParam('lines', this.value)">
+                        <span class="value-display" id="lines-value">170</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Amplitude</label>
+                    <div class="slider-container">
+                        <input type="range" id="amplitude" min="0.02" max="0.4" step="0.01" value="0.16" oninput="updateParam('amplitude', this.value)">
+                        <span class="value-display" id="amplitude-value">0.16</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Noise Scale</label>
+                    <div class="slider-container">
+                        <input type="range" id="noiseScale" min="0.0004" max="0.006" step="0.0001" value="0.0017" oninput="updateParam('noiseScale', this.value)">
+                        <span class="value-display" id="noiseScale-value">0.0017</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Drift Speed</label>
+                    <div class="slider-container">
+                        <input type="range" id="speed" min="0" max="0.5" step="0.01" value="0.11" oninput="updateParam('speed', this.value)">
+                        <span class="value-display" id="speed-value">0.11</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Beam Focus</label>
+                    <div class="slider-container">
+                        <input type="range" id="focus" min="0.6" max="3" step="0.1" value="1.7" oninput="updateParam('focus', this.value)">
+                        <span class="value-display" id="focus-value">1.7</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Beam Spread</label>
+                    <div class="slider-container">
+                        <input type="range" id="spread" min="0.2" max="1.2" step="0.05" value="0.9" oninput="updateParam('spread', this.value)">
+                        <span class="value-display" id="spread-value">0.9</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Cursor Radius</label>
+                    <div class="slider-container">
+                        <input type="range" id="cursorRadius" min="40" max="400" step="10" value="170" oninput="updateParam('cursorRadius', this.value)">
+                        <span class="value-display" id="cursorRadius-value">170</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Shutter Flicker</label>
+                    <div class="slider-container">
+                        <input type="range" id="flicker" min="0" max="0.3" step="0.01" value="0.06" oninput="updateParam('flicker', this.value)">
+                        <span class="value-display" id="flicker-value">0.06</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Colors</h3>
+                <div class="color-group">
+                    <label>Core (tungsten)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="core" value="#ff6a2b" onchange="updateColor('core', this.value)">
+                        <span class="color-value" id="core-value">#ff6a2b</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Highlight (amber)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="warm" value="#ffc28a" onchange="updateColor('warm', this.value)">
+                        <span class="color-value" id="warm-value">#ffc28a</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Edge spill (cool)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="spill" value="#6fb8e6" onchange="updateColor('spill', this.value)">
+                        <span class="color-value" id="spill-value">#6fb8e6</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Background</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="bg" value="#0b0907" onchange="updateColor('bg', this.value)">
+                        <span class="color-value" id="bg-value">#0b0907</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Actions</h3>
+                <div class="button-row">
+                    <button class="button" onclick="resetParameters()">Reset</button>
+                    <button class="button secondary" onclick="copySettings()">Copy settings</button>
+                </div>
+                <textarea id="copy-out" readonly aria-label="Settings to paste into HERO_ART"></textarea>
+            </div>
+        </div>
+
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Initializing generative art...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SLIDERS = ['lines', 'amplitude', 'noiseScale', 'speed', 'focus', 'spread', 'cursorRadius', 'flicker'];
+        const COLORS = ['core', 'warm', 'spill', 'bg'];
+        let params = Object.assign({}, ProjectorDrift.DEFAULTS, { seed: 2408 });
+        delete params.interactive; delete params.animate;
+        const defaultParams = {...params};
+        let art;
+
+        window.addEventListener('load', function() {
+            document.querySelector('.loading').style.display = 'none';
+            art = ProjectorDrift.mount(document.getElementById('canvas-container'), params);
+            updateSeedDisplay();
+        });
+
+        function initializeSystem() { art && art.setParams({...params}); }
+
+        function updateParam(name, value) {
+            params[name] = name === 'lines' || name === 'cursorRadius' ? parseInt(value) : parseFloat(value);
+            document.getElementById(name + '-value').textContent = value;
+            initializeSystem();
+        }
+
+        function updateColor(id, value) {
+            params[id] = value;
+            document.getElementById(id + '-value').textContent = value;
+            initializeSystem();
+        }
+
+        function copySettings() {
+            const keep = ['seed', ...SLIDERS, ...COLORS];
+            const out = {}; keep.forEach(k => out[k] = params[k]);
+            const txt = 'const HERO_ART = ' + JSON.stringify(out) + ';';
+            const ta = document.getElementById('copy-out'); ta.value = txt; ta.select();
+            try { navigator.clipboard.writeText(txt); } catch (e) {}
+        }
+
+        // ── SEED CONTROL FUNCTIONS (from the template) ──
+        function updateSeedDisplay() { document.getElementById('seed-input').value = params.seed; }
+        function updateSeed() {
+            let newSeed = parseInt(document.getElementById('seed-input').value);
+            if (newSeed && newSeed > 0) { params.seed = newSeed; initializeSystem(); } else updateSeedDisplay();
+        }
+        function previousSeed() { params.seed = Math.max(1, params.seed - 1); updateSeedDisplay(); initializeSystem(); }
+        function nextSeed() { params.seed = params.seed + 1; updateSeedDisplay(); initializeSystem(); }
+        function randomSeedAndUpdate() { params.seed = Math.floor(Math.random() * 999999) + 1; updateSeedDisplay(); initializeSystem(); }
+        function resetParameters() {
+            params = {...defaultParams};
+            SLIDERS.forEach(k => { document.getElementById(k).value = params[k]; document.getElementById(k + '-value').textContent = params[k]; });
+            COLORS.forEach(k => { document.getElementById(k).value = params[k]; document.getElementById(k + '-value').textContent = params[k]; });
+            updateSeedDisplay(); initializeSystem();
+        }
+    </script>
+</body>
+</html>

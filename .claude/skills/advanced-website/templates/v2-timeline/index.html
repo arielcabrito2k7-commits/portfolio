@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariel Cabrito Timeline</title>
+<meta name="description" content="Ariel Cabrito, video editor and motion graphics designer. 10 years in post-production.">
+<meta name="theme-color" content="#0a0909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: the site is an editing app — a viewer, tracks, meters, an EDL — with a fixed scroll timeline. */
+:root{
+  --bg:#0a0909; --panel:#121010; --panel-2:#191515; --line:rgba(242,236,230,.1); --line-2:rgba(242,236,230,.2);
+  --ink:#f2ece6; --ink-2:#bdb3ab; --muted:#7d7470;
+  --red:#e1131b; --red-2:#ff3b3f; --red-deep:#5a0a0d;
+  --display:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --body:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter:clamp(16px,4vw,48px); --maxw:1440px; --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:64px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-2);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--red);color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;line-height:.88;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(3rem,7vw,6.6rem);font-weight:900}
+h2 .r{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:600 15px var(--body);border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+.btn-red{background:var(--red);color:#fff} .btn-red:hover{background:var(--red-2)}
+.btn-line{border-color:var(--line-2);color:var(--ink)} .btn-line:hover{border-color:var(--ink)}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line-2);padding:2px 6px;color:var(--muted)}
+
+/* nav = app title bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(10,9,9,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.dots{display:flex;gap:7px;margin-right:14px}.dots i{width:11px;height:11px;border-radius:50%;background:#2a2323}.dots i:first-child{background:var(--red)}
+.brand{display:flex;align-items:center;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase;min-height:44px}
+.brand span{color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.04em;margin-left:12px;text-transform:none}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a:not(.btn){padding:12px 14px;color:var(--ink-2);font-size:15px}
+.menu a:not(.btn):hover{color:var(--ink)}
+
+/* hero = viewer */
+.hero{padding-block:clamp(28px,5vh,56px) clamp(40px,7vh,72px);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.name{font-size:clamp(4.6rem,13vw,12.5rem);font-weight:900;line-height:.8}
+.name .out{color:transparent;-webkit-text-stroke:2px var(--red)}
+.role{display:flex;flex-wrap:wrap;gap:10px 18px;margin:28px 0 22px;color:var(--ink-2)}
+.role b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:44ch;margin:0 0 30px;color:var(--ink-2)}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.viewer{position:relative;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:520px}
+.viewer-top,.viewer-bot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.viewer-bot{border-bottom:0;border-top:1px solid var(--line)}
+.viewer-top .live{color:var(--red-2);display:flex;align-items:center;gap:8px}
+.viewer-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.screen{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#3a0709 0,#140707 45%,#0a0909 75%)}
+.screen img{position:absolute;bottom:0;left:50%;transform:translateX(-46%);height:96%;width:auto;max-width:none}
+.safe{position:absolute;inset:8%;border:1px dashed rgba(242,236,230,.18);pointer-events:none}
+.safe::before,.safe::after{content:"";position:absolute;left:50%;top:50%;background:rgba(242,236,230,.28)}
+.safe::before{width:18px;height:1px;transform:translate(-50%,-50%)}.safe::after{width:1px;height:18px;transform:translate(-50%,-50%)}
+.tc{font-variant-numeric:tabular-nums;color:var(--ink)}
+.scrub{height:4px;background:var(--line);position:relative}.scrub i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red)}
+
+/* section header */
+.sec{padding-block:clamp(80px,12vh,128px);border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vh,52px)}
+.head p{max-width:40ch;color:var(--ink-2);margin:0}
+.tag{display:block;color:var(--red-2);margin-bottom:14px}
+
+/* tracks */
+.tracks{background:var(--panel);border:1px solid var(--line)}
+.ruler{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid var(--line)}
+.ruler span:first-child{border-right:1px solid var(--line)}
+.ticks{height:30px;background:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 10%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 2.5%);background-size:100% 100%,100% 40%;background-repeat:no-repeat;background-position:0 0,0 100%;position:relative}
+.ticks b{position:absolute;top:6px;font:500 10px var(--mono);color:var(--muted);transform:translateX(4px)}
+.track{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid var(--line);min-height:92px}
+.track:last-child{border-bottom:0}
+.track > span{border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.lane{position:relative;display:flex;gap:6px;padding:10px 8px}
+.clip{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;min-height:72px;background:var(--red-deep);border:1px solid rgba(255,59,63,.45);overflow:hidden;transition:background .25s,transform .25s var(--ease);min-width:0}
+.clip:hover{background:var(--red);transform:translateY(-2px)}
+.clip h3{font-size:clamp(18px,1.8vw,26px);font-weight:800;line-height:1}
+.clip small{font-family:var(--mono);font-size:11px;color:rgba(242,236,230,.75);letter-spacing:.03em}
+.clip.v2{background:#2a0607}
+.clip.a1{background:#1b1414;border-color:var(--line-2)}
+.clip.a1:hover{background:#2a2222}
+.wave{position:absolute;inset:auto 0 0 0;height:26px;opacity:.5;background:repeating-linear-gradient(90deg,var(--ink-2) 0 2px,transparent 2px 5px);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--red-2);left:0;pointer-events:none;z-index:2;box-shadow:0 0 12px var(--red)}
+.playhead::before{content:"";position:absolute;top:-1px;left:-6px;border:7px solid transparent;border-top-color:var(--red-2)}
+.lanes{position:relative}
+.note{margin-top:14px;color:var(--muted)}
+
+/* inspector panels */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.panel .ph{display:flex;justify-content:space-between;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.panel h3{font-size:clamp(30px,3vw,44px);font-weight:900}
+.panel p{margin:0;color:var(--ink-2)}
+.param{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.param .slider{height:3px;background:var(--line-2);position:relative}.param .slider i{position:absolute;left:0;top:0;bottom:0;background:var(--red)}
+.param .slider i::after{content:"";position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.param b{color:var(--ink);font-weight:500;text-align:right}
+
+/* meters */
+.meters-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.meters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);padding:20px 16px 14px}
+.meter{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.leds{display:flex;flex-direction:column-reverse;gap:4px;width:100%;max-width:34px}
+.leds i{height:14px;background:#231c1c}
+.leds i.on{background:var(--ink-2)}
+.leds i.on.hot{background:var(--red)}
+.meter span{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--muted);text-align:center;line-height:1.25;min-height:2.5em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.fact{padding:22px 16px 22px 0;border-bottom:1px solid var(--line)}
+.fact:nth-child(odd){border-right:1px solid var(--line)} .fact:nth-child(even){padding-left:20px}
+.fact b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(48px,5vw,76px);line-height:.9}
+.fact b sup{color:var(--red);font-size:.45em;vertical-align:top}
+.fact span{color:var(--ink-2);font-size:15px}
+.about-q{font-size:clamp(20px,1.9vw,26px);line-height:1.4;margin:0 0 28px;max-width:34ch}
+.about-q::before{content:"“";color:var(--red);font-family:var(--display);font-size:2.4em;line-height:0;vertical-align:-.35em;margin-right:6px}
+
+/* EDL table (calm, static) */
+.edl{width:100%;border-collapse:collapse;font-size:16px}
+.edl th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--line-2)}
+.edl td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.edl td.n{font-family:var(--mono);color:var(--red-2);width:70px}
+.edl td.t{font-family:var(--mono);font-size:14px;white-space:nowrap;color:var(--ink-2);width:150px}
+.edl td.r{font-family:var(--display);font-weight:800;font-size:26px;text-transform:uppercase;line-height:1;width:280px}
+.edl td.d{color:var(--ink-2)}
+.edl tr.edu td.r{font-size:22px;color:var(--ink-2)}
+.edl-scroll{overflow-x:auto}
+
+/* contact */
+.contact{background:var(--red);color:#fff;border-bottom:0}
+.contact h2{font-size:clamp(4rem,12vw,11rem);color:#0a0909}
+.contact .tag{color:#2a0607}
+.mail{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,72px);text-transform:none;line-height:1;word-break:break-word;color:#fff;border-bottom:3px solid rgba(255,255,255,.35)}
+.mail:hover{border-color:#fff}
+.contact p{max-width:44ch;margin:22px 0 28px;color:rgba(255,255,255,.85)}
+.contact .btn-dark{background:#0a0909;color:#fff}.contact .btn-dark:hover{background:#000}
+.contact .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}.contact .btn-ghost:hover{border-color:#fff}
+footer{padding-block:24px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* fixed scroll timeline */
+.tl{position:fixed;left:0;right:0;bottom:0;z-index:60;height:52px;background:rgba(14,12,12,.96);border-top:1px solid var(--line-2);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tl .tc{font-family:var(--mono);font-size:12px;min-width:104px}
+.tl-clips{position:relative;display:flex;height:30px;gap:2px}
+.tl-clips a{flex:var(--w,1);background:#2a0607;border:1px solid rgba(255,59,63,.35);display:flex;align-items:center;padding:0 8px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);overflow:hidden;white-space:nowrap;min-width:0;transition:background .2s}
+.tl-clips a:hover,.tl-clips a.on{background:var(--red-deep);color:#fff}
+.tl-head{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red-2);left:0;pointer-events:none;box-shadow:0 0 10px var(--red)}
+.tl .end{color:var(--muted);font-family:var(--mono);font-size:12px}
+
+
+/* ---- selected work (shared) ---- */
+.wk-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wk-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);background:#000;aspect-ratio:9/16;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;border-radius:0;transition:transform .35s cubic-bezier(.2,.7,.1,1),border-color .3s}
+.wk-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.wk-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.wk-card:hover video{transform:scale(1.03)}
+.wk-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 26%,transparent 55%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.wk-meta{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:grid;gap:3px}
+.wk-meta b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.wk-meta span:not(.wk-n){font-size:13px;line-height:1.3;color:rgba(255,255,255,.82)}
+.wk-meta small{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.wk-n{position:absolute;bottom:calc(100% + 0px);font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.7);transform:translateY(-200%)}
+.wk-play{position:absolute;z-index:2;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;transition:transform .3s}
+.wk-card:hover .wk-play{transform:scale(1.1)}
+.wk-play svg{width:16px;height:16px;margin-left:2px}
+.wk-card .wk-n{top:12px;bottom:auto;left:0;transform:none;position:absolute;left:12px;top:22px}
+.wk-box{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px}
+.wk-box[hidden]{display:none}
+.wk-box-in{position:relative;display:grid;gap:12px;justify-items:center;max-width:min(92vw,560px)}
+.wk-box video{max-height:80vh;max-width:100%;width:auto;border-radius:10px;background:#000}
+.wk-box-t{margin:0;color:#ddd;font-size:15px;text-align:center}
+.wk-close{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px/1 sans-serif;cursor:pointer}
+.wk-close:hover{border-color:#fff}
+.wk-ai{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,8vh,88px)}
+.wk-ai-art{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:end}
+.wk-ai-art img{width:100%;height:auto;border-radius:0;border:1px solid var(--line-2)}
+@media (max-width:1100px){.wk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wk-ai{grid-template-columns:1fr}.wk-meta span:not(.wk-n){display:none}}
+
+.wk-meta b{font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.ai-h{font-family:var(--display);font-weight:900;font-size:clamp(36px,4.4vw,64px);margin:0 0 18px}
+.ai-h .r{color:var(--red)}
+.clip.img{background:linear-gradient(180deg,rgba(10,9,9,.15),rgba(10,9,9,.85)),var(--bg) center 30%/cover no-repeat,var(--red-deep)}
+.clip.img:hover{background:linear-gradient(180deg,rgba(225,19,27,.35),rgba(90,10,13,.92)),var(--bg) center 30%/cover no-repeat}
+.pimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 35%;display:block;border:1px solid var(--line)}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr}
+  .viewer{min-height:440px}
+  .panels{grid-template-columns:1fr}
+  .meters-wrap{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .menu a:not(.btn){display:none}
+  .viewer{min-height:380px}
+  .track{grid-template-columns:44px 1fr}.ruler{grid-template-columns:44px 1fr}
+  .lane{flex-wrap:wrap}
+  .clip{flex:1 1 100% !important}
+  .playhead{display:none}
+  .meters{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
+  .facts{grid-template-columns:1fr}.fact:nth-child(odd){border-right:0}.fact:nth-child(even){padding-left:0}
+  .edl thead{display:none}.edl tr{display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+  .edl td{border:0;padding:2px 0}.edl td.n{grid-row:span 3}.edl td.t,.edl td.r,.edl td.d{grid-column:2;width:auto}
+  .tl .end{display:none}.tl .tc{min-width:0}
+  .tl-clips a{font-size:0;padding:0}
+  .cta .btn,.contact .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ariel Cabrito, back to top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Ariel Cabrito<span>portfolio_2026.prproj</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#bin">Work</a><a href="#craft">Craft</a><a href="#about">About</a><a href="#edl">Experience</a>
+      <a class="btn btn-red" href="#contact">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="tag mono">Video editor &amp; motion graphics designer</span>
+        <h1 class="name">Ariel<br><span class="out">Cabrito</span></h1>
+        <div class="role mono"><span><b>10+ yrs</b> post-production</span><span>Alaminos City, PH</span><span>Remote, worldwide</span></div>
+        <p class="lead">I edit video and build motion graphics for <strong>health &amp; wellness brands, weddings and companies</strong>, delivered on time to a high standard.</p>
+        <div class="cta">
+          <a class="btn btn-red" href="#bin">▶ Watch my work</a>
+          <a class="btn btn-line" href="#contact">Hire me</a>
+        </div>
+      </div>
+      <div class="viewer" aria-label="Program monitor">
+        <div class="viewer-top mono"><span class="live">Program</span><span>1920 × 1080 · 25 fps</span></div>
+        <div class="screen">
+          <img src="ariel.webp" alt="Ariel Cabrito in a red cap, looking up" width="437" height="545">
+          <div class="safe" aria-hidden="true"></div>
+        </div>
+        <div class="scrub" aria-hidden="true"><i id="scrubFill"></i></div>
+        <div class="viewer-bot mono"><span class="tc" id="tcView">00:00:00:00</span><span><span class="kbd">J</span> <span class="kbd">K</span> <span class="kbd">L</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bin">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="tag mono">Media bin · selected work</span><h2>Twelve <span class="r">cuts</span></h2></div>
+        <p>AI series, animated shorts, ads and promos from my Drive. Previews play muted; tap one to watch it with sound.</p>
+      </div>
+      <div class="wk-grid">
+        <button class="wk-card" type="button" data-video="media/mythos-ep08.mp4" data-title="Filipino Mythos: Ep. 08, scene 3" aria-label="Play Filipino Mythos: Ep. 08, scene 3">
+          <video muted loop playsinline preload="none" poster="media/mythos-ep08-poster.webp" aria-hidden="true"><source src="media/mythos-ep08.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>Ep. 08, scene 3</span><small>AI series · edit, sound</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/pinky-cupcake.mp4" data-title="Pinky &amp; Browny: The cupcake climb" aria-label="Play Pinky &amp; Browny: The cupcake climb">
+          <video muted loop playsinline preload="none" poster="media/pinky-cupcake-poster.webp" aria-hidden="true"><source src="media/pinky-cupcake.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cupcake climb</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/aircon-ad.mp4" data-title="Aircon ad: Beat the heat, 30 s" aria-label="Play Aircon ad: Beat the heat, 30 s">
+          <video muted loop playsinline preload="none" poster="media/aircon-ad-poster.webp" aria-hidden="true"><source src="media/aircon-ad.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Aircon ad</b><span>Beat the heat, 30 s</span><small>Commercial · motion</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/mythos-tanods.mp4" data-title="Filipino Mythos: The tanods and the winged creature" aria-label="Play Filipino Mythos: The tanods and the winged creature">
+          <video muted loop playsinline preload="none" poster="media/mythos-tanods-poster.webp" aria-hidden="true"><source src="media/mythos-tanods.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The tanods and the winged creature</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/pinky-snack.mp4" data-title="Pinky &amp; Browny: The cookie jar" aria-label="Play Pinky &amp; Browny: The cookie jar">
+          <video muted loop playsinline preload="none" poster="media/pinky-snack-poster.webp" aria-hidden="true"><source src="media/pinky-snack.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The cookie jar</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/food-grill.mp4" data-title="Food promo: Dito nagsisimula ang sarap" aria-label="Play Food promo: Dito nagsisimula ang sarap">
+          <video muted loop playsinline preload="none" poster="media/food-grill-poster.webp" aria-hidden="true"><source src="media/food-grill.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Food promo</b><span>Dito nagsisimula ang sarap</span><small>Promo · colour grade</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/mythos-alley.mp4" data-title="Filipino Mythos: The man who vanished" aria-label="Play Filipino Mythos: The man who vanished">
+          <video muted loop playsinline preload="none" poster="media/mythos-alley-poster.webp" aria-hidden="true"><source src="media/mythos-alley.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The man who vanished</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/browny-dance.mp4" data-title="Pinky &amp; Browny: Secret kitchen dance" aria-label="Play Pinky &amp; Browny: Secret kitchen dance">
+          <video muted loop playsinline preload="none" poster="media/browny-dance-poster.webp" aria-hidden="true"><source src="media/browny-dance.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Secret kitchen dance</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/mythos-tricycle.mp4" data-title="Filipino Mythos: Night ride" aria-label="Play Filipino Mythos: Night ride">
+          <video muted loop playsinline preload="none" poster="media/mythos-tricycle-poster.webp" aria-hidden="true"><source src="media/mythos-tricycle.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>Night ride</span><small>AI horror scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/pinky-jealous.mp4" data-title="Pinky &amp; Browny: Pinky gets jealous" aria-label="Play Pinky &amp; Browny: Pinky gets jealous">
+          <video muted loop playsinline preload="none" poster="media/pinky-jealous-poster.webp" aria-hidden="true"><source src="media/pinky-jealous.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>Pinky gets jealous</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/mythos-mirror.mp4" data-title="Filipino Mythos: The mirror vlog" aria-label="Play Filipino Mythos: The mirror vlog">
+          <video muted loop playsinline preload="none" poster="media/mythos-mirror-poster.webp" aria-hidden="true"><source src="media/mythos-mirror.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Filipino Mythos</b><span>The mirror vlog</span><small>AI found-footage scene</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+        <button class="wk-card" type="button" data-video="media/mice-market.mp4" data-title="Pinky &amp; Browny: The tiny market" aria-label="Play Pinky &amp; Browny: The tiny market">
+          <video muted loop playsinline preload="none" poster="media/mice-market-poster.webp" aria-hidden="true"><source src="media/mice-market.mp4" type="video/mp4"></video>
+          <span class="wk-meta"><b>Pinky &amp; Browny</b><span>The tiny market</span><small>AI animated short</small></span>
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+        </button>
+      </div>
+      <div class="wk-ai">
+        <div class="wk-ai-art">
+          <img src="media/mythos-poster.webp" alt="Filipino Mythos launch poster: the cast under a full moon, with the series logo" width="900" height="1350" loading="lazy">
+          <img src="media/ahas-cover.webp" alt="Ang Taong Ahas, episode 1 cover" width="720" height="1280" loading="lazy">
+        </div>
+        <div>
+          <span class="tag mono">My AI series</span>
+          <h3 class="ai-h">Filipino Mythos <span class="r">&amp;</span> Pinky and Browny</h3>
+          <p class="lead">Filipino Mythos retells Philippine folklore as a cinematic horror series, starting with <i>Ang Taong Ahas</i>. Pinky and Browny is an animated comedy about two mice. I produce both with AI video tools, then edit, score, title and grade every episode myself.</p>
+          <a class="btn btn-line" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">See more in my portfolio ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="tag mono">Sequence 02 · What I edit</span><h2>Work on the <span class="r">timeline</span></h2></div>
+        <p>Six kinds of projects I cut most often. Click any clip to open examples in my portfolio.</p>
+      </div>
+      <div class="tracks">
+        <div class="ruler" aria-hidden="true"><span></span><div class="ticks"><b style="left:0">00:00</b><b style="left:20%">00:10</b><b style="left:40%">00:20</b><b style="left:60%">00:30</b><b style="left:80%">00:40</b></div></div>
+        <div class="lanes" id="lanes">
+          <div class="playhead" id="playhead" aria-hidden="true"></div>
+          <div class="track"><span class="mono">V2</span><div class="lane">
+            <a class="clip v2 img" style="flex:1.1;--bg:url(media/ahas-cover.webp)" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Motion graphics</h3><small>Titles · logo reveals · After Effects</small></a>
+            <a class="clip v2 img" style="flex:1;--bg:url(media/thumb-coffee.webp)" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Social media</h3><small>Reels · shorts · ads</small></a>
+            <a class="clip v2 img" style="flex:1.3;--bg:url(media/pinky-cupcake-poster.webp)" href="#bin"><h3>AI films</h3><small>Filipino Mythos · Pinky &amp; Browny</small></a>
+          </div></div>
+          <div class="track"><span class="mono">V1</span><div class="lane">
+            <a class="clip img" style="flex:1.2;--bg:url(media/thumb-label.webp)" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Health &amp; wellness</h3><small>Brand videos · social content</small></a>
+            <a class="clip" style="flex:1" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Weddings</h3><small>Films · highlight reels</small></a>
+            <a class="clip img" style="flex:1.1;--bg:url(media/aircon-ad-poster.webp)" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Ads</h3><small>Commercials · brand videos</small></a>
+          </div></div>
+          <div class="track"><span class="mono">A1</span><div class="lane">
+            <a class="clip a1" style="flex:1" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Events</h3><small>Recaps · promos</small><span class="wave" aria-hidden="true"></span></a>
+            <a class="clip a1" style="flex:2.2" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener"><h3>Sound &amp; music</h3><small>Mixed under every cut</small><span class="wave" aria-hidden="true"></span></a>
+          </div></div>
+        </div>
+      </div>
+      <p class="note mono">Every clip opens the full portfolio on Google Drive ↗</p>
+    </div>
+  </section>
+
+  <section class="sec" id="craft">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="tag mono">Effect controls</span><h2>Three <span class="r">crafts</span></h2></div>
+        <p>Edit, motion and colour, all in one pair of hands, so your video stays consistent from first cut to final export.</p>
+      </div>
+      <div class="panels">
+        <article class="panel">
+          <img class="pimg" src="media/mythos-ep08-poster.webp" alt="Frame from Filipino Mythos episode 8" width="540" height="960" loading="lazy"><div class="ph mono"><span>fx 01</span><span>Premiere Pro</span></div>
+          <h3>Edit</h3>
+          <p>I find the story in your footage first, then cut for pace and clarity, with sound that carries every transition.</p>
+          <div class="param"><span>Pace</span><span class="slider"><i style="width:82%"></i></span><b>82</b></div>
+          <div class="param"><span>Story</span><span class="slider"><i style="width:96%"></i></span><b>96</b></div>
+        </article>
+        <article class="panel">
+          <img class="pimg" src="media/ahas-cover.webp" alt="Ang Taong Ahas episode 1 title card" width="540" height="960" loading="lazy"><div class="ph mono"><span>fx 02</span><span>After Effects</span></div>
+          <h3>Motion</h3>
+          <p>Titles, captions and animated graphics matched to your brand, so every video looks like it belongs to you.</p>
+          <div class="param"><span>Ease in</span><span class="slider"><i style="width:70%"></i></span><b>70</b></div>
+          <div class="param"><span>Ease out</span><span class="slider"><i style="width:88%"></i></span><b>88</b></div>
+        </article>
+        <article class="panel">
+          <img class="pimg" src="media/food-grill-poster.webp" alt="Graded food promo frame: chicken on a charcoal grill" width="540" height="960" loading="lazy"><div class="ph mono"><span>fx 03</span><span>Photoshop</span></div>
+          <h3>Colour</h3>
+          <p>Ten years of photo retouching and colour correction, applied to video: matched shots, true skin tones, one consistent look.</p>
+          <div class="param"><span>Contrast</span><span class="slider"><i style="width:64%"></i></span><b>+12</b></div>
+          <div class="param"><span>Skin tone</span><span class="slider"><i style="width:50%"></i></span><b>0.0</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="tag mono">Audio meters · skill levels from my resume</span><h2>Levels <span class="r">peaking</span></h2></div>
+      </div>
+      <div class="meters-wrap">
+        <div>
+          <p class="about-q">I'm passionate about storytelling, creativity and continuous learning. I thrive working remotely with teams and clients worldwide.</p>
+          <div class="facts">
+            <div class="fact"><b>10<sup>+</sup></b><span>years in video and post-production</span></div>
+            <div class="fact"><b>18</b><span>years at Virtual Wonders</span></div>
+            <div class="fact"><b>6</b><span>years leading designers and editors</span></div>
+            <div class="fact"><b>2</b><span>languages: Filipino, English</span></div>
+          </div>
+        </div>
+        <div class="meters" id="meters" role="list" aria-label="Skill levels out of five">
+          <!-- levels out of 5, from the resume -->
+          <div class="meter" role="listitem" data-l="5" aria-label="Video editing, 5 of 5"><div class="leds"></div><span>Video editing</span></div>
+          <div class="meter" role="listitem" data-l="5" aria-label="Photo retouch, 5 of 5"><div class="leds"></div><span>Photo retouch</span></div>
+          <div class="meter" role="listitem" data-l="5" aria-label="Design concept, 5 of 5"><div class="leds"></div><span>Design concept</span></div>
+          <div class="meter" role="listitem" data-l="5" aria-label="Web design, 5 of 5"><div class="leds"></div><span>Web design</span></div>
+          <div class="meter" role="listitem" data-l="4" aria-label="Illustration, 4 of 5"><div class="leds"></div><span>Illustration</span></div>
+          <div class="meter" role="listitem" data-l="4" aria-label="Digital marketing, 4 of 5"><div class="leds"></div><span>Digital marketing</span></div>
+          <div class="meter" role="listitem" data-l="4" aria-label="Prototyping in Figma, 4 of 5"><div class="leds"></div><span>Figma</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="edl">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="tag mono">Edit decision list</span><h2>Career <span class="r">EDL</span></h2></div>
+        <p>Eighteen years at Virtual Wonders, from junior designer to leading the creative team.</p>
+      </div>
+      <div class="edl-scroll">
+        <table class="edl">
+          <thead><tr><th>Event</th><th>Time</th><th>Role</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="n">003</td><td class="t">2020 – 2026</td><td class="r">Team Leader</td><td class="d">Virtual Wonders. Led and supervised a team of designers and editors, keeping the workflow efficient and the output high quality.</td></tr>
+            <tr><td class="n">002</td><td class="t">2015 – 2020</td><td class="r">Sr. Graphic Designer</td><td class="d">Virtual Wonders. Led the design and execution of creative assets for branding, marketing campaigns and digital content.</td></tr>
+            <tr><td class="n">001</td><td class="t">2008 – 2015</td><td class="r">Jr. Graphic Designer</td><td class="d">Virtual Wonders. Created social media graphics, layouts and marketing materials.</td></tr>
+            <tr class="edu"><td class="n">E03</td><td class="t">2020</td><td class="r">Advanced Photoshop &amp; Figma</td><td class="d">Full course</td></tr>
+            <tr class="edu"><td class="n">E02</td><td class="t">2014</td><td class="r">Seminar</td><td class="d">Graphika Manila</td></tr>
+            <tr class="edu"><td class="n">E01</td><td class="t">2008 – 2010</td><td class="r">Multimedia Design</td><td class="d">ITOP Vocational</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <span class="tag mono">Export · ready to render</span>
+      <h2>Let's cut it.</h2>
+      <a class="mail" href="mailto:arielcabrito2k7@gmail.com" id="mail">arielcabrito2k7@gmail.com</a>
+      <p>Based in Alaminos City, Pangasinan, Philippines. Working remotely with clients worldwide, in English and Filipino.</p>
+      <div class="cta">
+        <button class="btn btn-dark" id="copyMail" type="button">Copy email</button>
+        <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener">Open my portfolio ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="wk-box" id="wkBox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="wk-box-in">
+    <video id="wkVideo" controls playsinline></video>
+    <p class="wk-box-t" id="wkTitle"></p>
+    <button class="wk-close" id="wkClose" type="button">Close</button>
+  </div>
+</div>
+<footer><div class="wrap"><span>© 2026 Ariel Cabrito</span><span class="mono">Edited in Premiere Pro · Motion in After Effects</span></div></footer>
+
+<nav class="tl" aria-label="Page timeline">
+  <span class="tc" id="tcBar">00:00:00:00</span>
+  <div class="tl-clips" id="tlClips">
+    <a href="#top" style="--w:1.2">Intro</a><a href="#bin" style="--w:1.4">Reel</a><a href="#work" style="--w:1.2">Work</a><a href="#craft" style="--w:1">Craft</a><a href="#about" style="--w:1.2">About</a><a href="#edl" style="--w:1.2">EDL</a><a href="#contact" style="--w:1">Contact</a>
+    <span class="tl-head" id="tlHead" aria-hidden="true"></span>
+  </div>
+  <span class="end">00:01:00:00</span>
+</nav>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2,'0');
+const toTC = s => `${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(Math.floor(s)%60)}:${pad(Math.floor(s*25)%25)}`;
+
+/* meters from resume levels */
+document.querySelectorAll('.meter').forEach(m => {
+  const lv = +m.dataset.l, leds = m.querySelector('.leds');
+  for (let i = 0; i < 10; i++) { const d = document.createElement('i'); if (i < lv * 2) { d.className = 'on' + (i >= 8 ? ' hot' : ''); } leds.append(d); }
+});
+
+/* scroll = playhead: the page is a 60-second sequence */
+const tcBar = document.getElementById('tcBar'), tcView = document.getElementById('tcView');
+const head = document.getElementById('tlHead'), clips = [...document.querySelectorAll('#tlClips a')];
+const scrub = document.getElementById('scrubFill'), ph = document.getElementById('playhead'), lanes = document.getElementById('lanes');
+const sections = clips.map(a => document.querySelector(a.getAttribute('href')));
+let ticking = false;
+function update() {
+  ticking = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  tcBar.textContent = toTC(p * 60);
+  head.style.left = `calc(${(p * 100).toFixed(3)}% - 1px)`;
+  let cur = 0; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.45) cur = i; });
+  clips.forEach((c, i) => c.classList.toggle('on', i === cur));
+  // the work-section playhead sweeps across the tracks while that section passes
+  const r = lanes.getBoundingClientRect();
+  const q = Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.4)));
+  ph.style.left = `calc(72px + ${q} * (100% - 72px))`;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+addEventListener('resize', update); update();
+
+/* viewer: a running program timecode + scrub bar (stops under reduced motion) */
+const t0 = performance.now();
+function play() {
+  const s = (performance.now() - t0) / 1000;
+  tcView.textContent = toTC(s);
+  scrub.style.width = ((s % 12) / 12 * 100) + '%';
+  requestAnimationFrame(play);
+}
+if (!reduce) play(); else scrub.style.width = '38%';
+
+
+/* ---- selected work: preview in view, play with sound in a lightbox ---- */
+(function(){
+  const reduceWk = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cardsWk = [...document.querySelectorAll('[data-video]')];
+  if (!reduceWk && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target.querySelector('video'); if (!v) return;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.35 });
+    cardsWk.forEach((c) => io.observe(c));
+  }
+  const box = document.getElementById('wkBox'), vid = document.getElementById('wkVideo'), ttl = document.getElementById('wkTitle'), cls = document.getElementById('wkClose');
+  let last = null;
+  const close = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; if (window.__lenis) window.__lenis.start(); if (last) last.focus(); };
+  cardsWk.forEach((c) => c.addEventListener('click', () => {
+    last = c; vid.src = c.dataset.video; ttl.innerHTML = c.dataset.title; box.hidden = false;
+    if (window.__lenis) window.__lenis.stop();
+    vid.muted = false; vid.play().catch(() => {}); cls.focus();
+  }));
+  cls.addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+})();
+
+/* copy email */
+const copyBtn = document.getElementById('copyMail');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('arielcabrito2k7@gmail.com'); copyBtn.textContent = 'Email copied'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Email selected'; }
+  setTimeout(() => copyBtn.textContent = 'Copy email', 2200);
+});
+</script>
+</body>
+</html>
