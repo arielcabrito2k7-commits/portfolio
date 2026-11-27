@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariel Cabrito Portfolio</title>
 <meta name="description" content="Video editing, ads, short-form and AI video for brands, creators and small businesses. 10+ years in post-production. Remote, worldwide. Get a free quote.">
@@ -384,7 +386,7 @@ footer a{text-decoration:underline}
           <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
         </button>
       </div>
-      <p class="note">More in my full portfolio on <a href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:underline">Google Drive ↗</a></p>
+      <p class="note">More in my full portfolio on <a href="https://drive.google.com/drive/folders/1u2-NFp68kIiSiIoJ_yl_r04vHjIwRYlZ?usp=drive_link" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google Drive ↗</a></p>
     </div>
   </section>
 
@@ -528,7 +530,7 @@ footer a{text-decoration:underline}
 <footer><div class="wrap"><span>© 2026 Ariel Cabrito · Video editor &amp; motion graphics</span><span>More styles: <a href="projector/">Projector</a> · <a href="timeline/">Timeline</a> · <a href="scene/">Film</a></span></div></footer>
 <div class="mbar"><a class="btn btn-line" href="#work">▶ Work</a><a class="btn btn-red" href="#contact">Contact me</a></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" integrity="sha384-6Twx1hAeKnwfOYJAHtYeJETRiGD5pRPkjjh0pVbG1QoesncjOpw5e75Y1kOkXeRI" crossorigin="anonymous"></script>
 <script src="art.js"></script>
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
