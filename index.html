@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariel Cabrito | Video Editor for Ads, Reels &amp; YouTube</title>
@@ -587,7 +587,8 @@ document.querySelectorAll('.ask').forEach(b => b.addEventListener('click', () =>
 /* quote form: validate, then open an email to Ariel with the details filled in */
 const form = document.getElementById('quoteForm'), sent = document.getElementById('sent');
 const MAIL = 'arielcabrito2k7@gmail.com';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;   // swap for the private alias FormSubmit emails you after activation
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const FORM_KEY = '4fee83a6-0316-4925-87c3-cf38fe4ec4f5';   // Web3Forms access key: public by design, only delivers to Ariel's inbox
 function err(id, msg) { document.getElementById(id).textContent = msg; return !msg; }
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -601,8 +602,8 @@ form.addEventListener('submit', (e) => {
   const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Sending…';
   sent.hidden = true;
   fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ name: f.name, email: f.email, project: f.service, message: f.message,
-      _subject: 'Portfolio enquiry: ' + f.service, _replyto: f.email, _template: 'table', _captcha: 'false' }) })
+    body: JSON.stringify({ access_key: FORM_KEY, subject: 'Portfolio enquiry: ' + f.service, from_name: 'Ariel Cabrito Portfolio',
+      name: f.name, email: f.email, replyto: f.email, project: f.service, message: f.message, botcheck: '' }) })
     .then(r => r.json().then(j => ({ ok: r.ok && String(j.success) === 'true', j })))
     .then(({ ok }) => {
       if (!ok) throw new Error('not sent');

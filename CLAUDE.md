@@ -23,7 +23,7 @@ Pushing to `main` publishes the site within ~1–2 minutes. Commit and push ever
   Tools listed are only what he uses (Premiere Pro, After Effects, Photoshop, Canva, Figma, AI video tools) — ask before adding CapCut/DaVinci.
 - **Security:** every page has a Content-Security-Policy meta tag. New outside scripts must come from cdnjs / jsDelivr / unpkg,
   pinned to an exact version, with an `integrity="sha384-…"` hash and `crossorigin="anonymous"`.
-  The contact form posts to `https://formsubmit.co` (allowed in `connect-src`); keep the `_honey` spam field.
+  The contact form posts to Web3Forms `https://api.web3forms.com/submit` with the public access key in `FORM_KEY` (allowed in `connect-src`); keep the `_honey` spam field.
   Outside links use `target="_blank" rel="noopener noreferrer"`.
 - **Search:** keep the title, description, canonical, Open Graph, Twitter and JSON-LD tags in `src/index.tpl.html`.
   Alternate styles stay `noindex`. Update `sitemap.xml` `<lastmod>` when content changes.
