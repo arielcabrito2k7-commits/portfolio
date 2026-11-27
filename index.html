@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariel Cabrito Portfolio</title>
@@ -504,7 +504,7 @@ footer a{text-decoration:underline}
           <span style="color:var(--ink-2);font-size:15px">Based in Alaminos City, Pangasinan, Philippines · working worldwide</span>
         </div>
       </div>
-      <form class="form" id="quoteForm" novalidate>
+      <form class="form" id="quoteForm" novalidate style="position:relative">
         <div class="field"><label for="qName">Your name</label><input id="qName" name="name" autocomplete="name" required><span class="err" id="eName"></span></div>
         <div class="field"><label for="qEmail">Your email</label><input id="qEmail" name="email" type="email" autocomplete="email" required><span class="err" id="eEmail"></span></div>
         <div class="field full"><label for="qService">Project type</label>
@@ -513,6 +513,7 @@ footer a{text-decoration:underline}
         
         
         <div class="field full"><label for="qMsg">About your project</label><textarea id="qMsg" name="message" required placeholder="What is the video for, and when do you need it?"></textarea><span class="err" id="eMsg"></span></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-red" type="submit">Send message</button>
         <div class="sent" id="sent" hidden></div>
       </form>
@@ -569,6 +570,7 @@ document.querySelectorAll('.ask').forEach(b => b.addEventListener('click', () =>
 /* quote form: validate, then open an email to Ariel with the details filled in */
 const form = document.getElementById('quoteForm'), sent = document.getElementById('sent');
 const MAIL = 'arielcabrito2k7@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;   // swap for the private alias FormSubmit emails you after activation
 function err(id, msg) { document.getElementById(id).textContent = msg; return !msg; }
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -577,16 +579,32 @@ form.addEventListener('submit', (e) => {
     err('eEmail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email) ? '' : 'Please add an email I can reply to.'),
     err('eMsg', f.message.trim().length > 10 ? '' : 'A sentence or two about your project, please.')].every(Boolean);
   if (!ok) { form.querySelector('.err:not(:empty)')?.previousElementSibling?.focus(); return; }
+  if (f._honey) return;                                   // spam trap: bots fill hidden fields
   const body = `Name: ${f.name}\nEmail: ${f.email}\nProject: ${f.service}\n\n${f.message}`;
-  const href = `mailto:${MAIL}?subject=${encodeURIComponent('Project enquiry: ' + f.service)}&body=${encodeURIComponent(body)}`;
-  sent.hidden = false;
-  sent.innerHTML = '<b style="color:var(--ink)">Your email app should open with this message ready to send.</b> If it doesn\'t, copy it and send it to ' + MAIL + '.<pre></pre><button class="btn btn-line" type="button" id="copyReq" style="margin-top:12px">Copy message</button>';
-  sent.querySelector('pre').textContent = body;
-  sent.querySelector('#copyReq').addEventListener('click', async (ev) => {
-    try { await navigator.clipboard.writeText('To: ' + MAIL + '\n' + body); ev.target.textContent = 'Copied'; }
-    catch (x) { const r = document.createRange(); r.selectNodeContents(sent.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); ev.target.textContent = 'Selected, press Ctrl+C'; }
-  });
-  location.href = href;
+  const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Sending…';
+  sent.hidden = true;
+  fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name: f.name, email: f.email, project: f.service, message: f.message,
+      _subject: 'Portfolio enquiry: ' + f.service, _replyto: f.email, _template: 'table', _captcha: 'false' }) })
+    .then(r => r.json().then(j => ({ ok: r.ok && String(j.success) === 'true', j })))
+    .then(({ ok }) => {
+      if (!ok) throw new Error('not sent');
+      form.reset(); btn.textContent = 'Message sent ✓';
+      sent.hidden = false;
+      sent.innerHTML = '<b style="color:var(--ink)">Thanks, your message was sent.</b> I\'ll reply to your email soon.';
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 4000);
+    })
+    .catch(() => {
+      btn.disabled = false; btn.textContent = 'Send message';
+      sent.hidden = false;
+      sent.innerHTML = '<b style="color:var(--ink)">The message couldn\'t be sent from here.</b> Please copy it and email it to ' + MAIL + '.<pre></pre><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-line" type="button" id="copyReq">Copy message</button><a class="btn btn-line" id="mailReq">Open email app</a></div>';
+      sent.querySelector('pre').textContent = body;
+      sent.querySelector('#mailReq').href = `mailto:${MAIL}?subject=${encodeURIComponent('Portfolio enquiry: ' + f.service)}&body=${encodeURIComponent(body)}`;
+      sent.querySelector('#copyReq').addEventListener('click', async (ev) => {
+        try { await navigator.clipboard.writeText('To: ' + MAIL + '\n' + body); ev.target.textContent = 'Copied'; }
+        catch (x) { const r = document.createRange(); r.selectNodeContents(sent.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); ev.target.textContent = 'Selected, press Ctrl+C'; }
+      });
+    });
 });
 
 /* copy email */
