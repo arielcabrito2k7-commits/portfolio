@@ -76,7 +76,7 @@ JS='''
   let last = null;
   const close = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; if (window.__lenis) window.__lenis.start(); if (last) last.focus(); };
   cardsWk.forEach((c) => c.addEventListener('click', () => {
-    last = c; vid.src = c.dataset.video; ttl.innerHTML = c.dataset.title; box.hidden = false;
+    last = c; vid.src = c.dataset.video; ttl.textContent = c.dataset.title; box.hidden = false;
     if (window.__lenis) window.__lenis.stop();
     vid.muted = false; vid.play().catch(() => {}); cls.focus();
   }));

@@ -25,6 +25,8 @@ Pushing to `main` publishes the site within ~1–2 minutes. Commit and push ever
   pinned to an exact version, with an `integrity="sha384-…"` hash and `crossorigin="anonymous"`.
   The contact form posts to Web3Forms `https://api.web3forms.com/submit` with the public access key in `FORM_KEY` (allowed in `connect-src`); keep the `_honey` spam field.
   Outside links use `target="_blank" rel="noopener noreferrer"`.
+  Every page has the anti-clickjacking `<script>` right after the referrer meta (GitHub Pages can't send X-Frame-Options).
+  Never write visitor input or data attributes with `innerHTML`; use `textContent`.
 - **Search:** keep the title, description, canonical, Open Graph, Twitter and JSON-LD tags in `src/index.tpl.html`.
   Alternate styles stay `noindex`. Update `sitemap.xml` `<lastmod>` when content changes.
   After a deploy, ping IndexNow: POST https://api.indexnow.org/indexnow with host, the key in `<key>.txt`, keyLocation and the URL.
