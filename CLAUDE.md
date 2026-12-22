@@ -19,6 +19,8 @@ Pushing to `main` publishes the site within ~1–2 minutes. Commit and push ever
 ## Rules — keep these on every change
 - **Photo:** never recolour Ariel's photo. Red light is added only by CSS around it (`.hero-glow`, `.hero-rim`).
 - **Privacy:** show email and city only. No phone number, no street address.
+- **Concept ads:** `media/sample-*.mp4` are spec concepts for real brands (Altenew, ZENVIA). Always label them
+  "concept / not commissioned or official" — never present them as client work.
 - **No invented facts:** no fake reviews, clients, logos, prices or numbers. Do not mention "18 years at Virtual Wonders".
   Tools listed are only what he uses (Premiere Pro, After Effects, Photoshop, Canva, Figma, AI video tools) — ask before adding CapCut/DaVinci.
 - **Security:** every page has a Content-Security-Policy meta tag. New outside scripts must come from cdnjs / jsDelivr / unpkg,
